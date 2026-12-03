@@ -22,6 +22,7 @@ export function Services() {
           {items.map((item, index) => {
             const isOpen = openIndex === index;
             const extrasId = `service-extras-${index}`;
+            const priceMatch = item.price.match(/^(от|від|from)\s+(.+)$/i);
             return (
               <li key={item.name} className="grid gap-4 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start sm:gap-8 sm:py-7">
                 <div className="grid gap-3 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5">
@@ -29,7 +30,7 @@ export function Services() {
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:block">
                       <h3 className="font-display text-xl font-semibold sm:text-2xl">{item.name}</h3>
-                      <p className="font-mono text-sm font-semibold text-ink sm:mt-2">{item.price}</p>
+                      <p className="font-mono text-sm font-semibold text-ink sm:mt-2">{priceMatch ? <><span className="price-qualifier">{priceMatch[1]}</span>{priceMatch[2]}</> : item.price}</p>
                     </div>
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{item.description}</p>
                     <div id={extrasId} hidden={!isOpen} className="mt-4 border-t border-line pt-4">
