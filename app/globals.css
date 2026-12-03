@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
-  --ink: #15130d;
-  --paper: #f7f4ec;
-  --paper-2: #eee8d9;
-  --card: #fffdf7;
-  --red: #cf2e18;
-  --red-dim: #a82512;
-  --line: #ddd3bd;
-  --muted: #6b6354;
+  color-scheme: dark;
+  --ink: #f2f0ea;
+  --paper: #111111;
+  --paper-2: #191919;
+  --card: #171717;
+  --red: #ff543d;
+  --red-dim: #ff725b;
+  --line: #303030;
+  --muted: #a5a19b;
   --font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
