@@ -139,3 +139,45 @@ button:enabled:active { transform: translateY(1px); }
   --muted: #a5a19b;
 }
 .hero-map { background-color: transparent; color: var(--ink); }
+
+
+/* Page sections continue the route-map language from the hero. */
+main > section:not(#top)::before {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0 0 .65rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--red), var(--red)) left .2rem bottom calc(.65rem + 1px) / 4px 4px no-repeat;
+  color: var(--muted);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+main > section:nth-of-type(2)::before { content: "02 / SERVICES"; }
+main > section:nth-of-type(3)::before { content: "01 / WORK — CASE 01"; }
+main > section:nth-of-type(4)::before { content: "01 / WORK — CASE 02"; }
+main > section:nth-of-type(5)::before { content: "01 / WORK — THIS SITE"; }
+main > section:nth-of-type(6)::before { content: "03 / PROCESS"; }
+main > section:nth-of-type(7)::before { content: "04 / ABOUT"; }
+main > section:nth-of-type(8)::before { content: "04 / TERMS — PAYMENT"; }
+main > section:nth-of-type(9)::before { content: "06 / FAQ"; }
+main > section:nth-of-type(10)::before { content: "05 / CONTACT"; }
+
+.price-qualifier {
+  display: inline-flex;
+  align-items: center;
+  margin-right: .55rem;
+  padding: .2rem .45rem;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: .65rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  vertical-align: .12em;
+}
