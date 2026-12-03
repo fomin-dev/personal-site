@@ -259,4 +259,9 @@
     "galleryAlt": "Fomin Beauty Studio work gallery",
     "galleryCaption": "Work gallery · Fomin Beauty Studio"
   }
+},
+  "header": {
+    "portfolio": "Work",
+    "themeToggle": "Toggle color theme"
+  }
 }
