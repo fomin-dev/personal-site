@@ -259,4 +259,9 @@
     "galleryAlt": "Галерея робіт Fomin Beauty Studio",
     "galleryCaption": "Галерея робіт · Fomin Beauty Studio"
   }
+},
+  "header": {
+    "portfolio": "Роботи",
+    "themeToggle": "Змінити тему"
+  }
 }
