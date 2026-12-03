@@ -68,18 +68,7 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="hero-map relative isolate min-h-[19rem] overflow-hidden border border-white/20 sm:min-h-[25rem] lg:min-h-[31rem]">
-          <div className="absolute inset-0 opacity-[0.15]" aria-hidden="true">
-            <svg className="h-full w-full">
-              <defs>
-                <pattern id="hero-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" strokeWidth="1" />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#hero-grid)" />
-            </svg>
-          </div>
-
+        <aside className="hero-map relative isolate min-h-[19rem] overflow-hidden sm:min-h-[25rem] lg:min-h-[31rem]">
           <div className="relative flex min-h-[19rem] flex-col justify-between p-5 sm:min-h-[25rem] sm:p-8 lg:min-h-[31rem]">
             <div className="flex items-start justify-between gap-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-65 sm:text-xs">
