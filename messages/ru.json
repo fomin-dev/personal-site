@@ -23,7 +23,9 @@
     "mainLabel": "Основная навигация",
     "sectionsLabel": "Навигация по разделам",
     "languageLabel": "Язык",
-    "backToTop": "Fomin, наверх страницы"
+    "backToTop": "Fomin, наверх страницы",
+    "portfolio": "Работы",
+    "themeToggle": "Сменить тему"
   },
   "hero": {
     "eyebrow": "Независимая разработка",
