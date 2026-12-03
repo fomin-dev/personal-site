@@ -288,3 +288,8 @@ main > section:nth-of-type(10)::before { content: "05 / CONTACT"; }
     filter: none !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [id^="service-extras-"]:not([hidden]) { animation: list-step-in .36s cubic-bezier(.2,.7,.2,1) both; }
+  .faq-item[open] .faq-answer { animation: list-step-in .32s ease both; }
+}
