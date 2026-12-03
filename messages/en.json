@@ -23,7 +23,9 @@
     "mainLabel": "Main navigation",
     "sectionsLabel": "Section navigation",
     "languageLabel": "Language",
-    "backToTop": "Fomin, back to top"
+    "backToTop": "Fomin, back to top",
+    "portfolio": "Work",
+    "themeToggle": "Toggle color theme"
   },
   "hero": {
     "eyebrow": "Independent development",
@@ -133,7 +135,7 @@
       }
     ]
   },
-    "why": {
+  "why": {
     "eyebrow": "Working terms",
     "title": "Clear terms at every stage",
     "text": "I agree the scope, price, and delivery date before development begins, then share progress as the work moves forward.",
@@ -258,10 +260,5 @@
     "cta": "View the demo website",
     "galleryAlt": "Fomin Beauty Studio work gallery",
     "galleryCaption": "Work gallery · Fomin Beauty Studio"
-  }
-},
-  "header": {
-    "portfolio": "Work",
-    "themeToggle": "Toggle color theme"
   }
 }
