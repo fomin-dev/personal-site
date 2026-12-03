@@ -232,11 +232,13 @@ main > section:nth-of-type(10)::before { content: "05 / CONTACT"; }
   .status-dot { animation: status-breathe 2.6s ease-in-out 1.8s infinite; }
 
   [data-reveal="pending"] {
+    visibility: hidden;
     opacity: 0;
     transform: translate3d(0, 22px, 0) scale(.99);
     filter: blur(2px);
   }
   [data-reveal="visible"] {
+    visibility: visible;
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
     filter: blur(0);
