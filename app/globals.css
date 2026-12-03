@@ -213,6 +213,6 @@ button:enabled:active {
 }
 
 .hero-map {
-  background-color: #111111;
-  color: #f4f1ea;
+  background-color: transparent;
+  color: var(--ink);
 }
