@@ -16,14 +16,14 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --ink: #f3efe4;
-    --paper: #121009;
-    --paper-2: #1c1810;
-    --card: #1a1711;
-    --red: #ff5536;
-    --red-dim: #ff7558;
-    --line: #342d1f;
-    --muted: #a69b84;
+    --ink: #f2f0ea;
+    --paper: #111111;
+    --paper-2: #191919;
+    --card: #171717;
+    --red: #ff543d;
+    --red-dim: #ff725b;
+    --line: #303030;
+    --muted: #a5a19b;
   }
 }
 
@@ -68,7 +68,11 @@ main [id] {
 
 body {
   overflow-x: clip;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--line) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 22%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -184,7 +188,6 @@ button:enabled:active {
   }
 }
 
-
 :root[data-theme="light"] {
   color-scheme: light;
   --ink: #15130d;
@@ -199,12 +202,12 @@ button:enabled:active {
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #f3efe4;
-  --paper: #121009;
-  --paper-2: #1c1810;
-  --card: #1a1711;
-  --red: #ff5536;
-  --red-dim: #ff7558;
-  --line: #342d1f;
-  --muted: #a69b84;
+  --ink: #f2f0ea;
+  --paper: #111111;
+  --paper-2: #191919;
+  --card: #171717;
+  --red: #ff543d;
+  --red-dim: #ff725b;
+  --line: #303030;
+  --muted: #a5a19b;
 }
