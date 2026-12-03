@@ -183,3 +183,28 @@ button:enabled:active {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #15130d;
+  --paper: #f7f4ec;
+  --paper-2: #eee8d9;
+  --card: #fffdf7;
+  --red: #cf2e18;
+  --red-dim: #a82512;
+  --line: #ddd3bd;
+  --muted: #6b6354;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3efe4;
+  --paper: #121009;
+  --paper-2: #1c1810;
+  --card: #1a1711;
+  --red: #ff5536;
+  --red-dim: #ff7558;
+  --line: #342d1f;
+  --muted: #a69b84;
+}
