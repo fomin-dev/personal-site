@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Fomin — websites, bots and scripts, built to spec",
-    "description": "Websites, Telegram bots and Python scripts. Fixed price, 50% upfront, first 4 orders are free.",
+    "title": "Fomin: websites, bots and scripts built to spec",
+    "description": "Websites, Telegram bots, and Python scripts with scope, pricing, and delivery terms agreed before development begins.",
     "keywords": [
       "web development freelance",
       "hire a web developer",
@@ -15,19 +15,23 @@
   },
   "nav": {
     "services": "Services",
-    "why": "How it works",
+    "why": "Working terms",
     "contacts": "Contact",
-    "cta": "Get in touch",
+    "cta": "Discuss a project",
     "process": "Process",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "mainLabel": "Main navigation",
+    "sectionsLabel": "Section navigation",
+    "languageLabel": "Language",
+    "backToTop": "Fomin, back to top"
   },
   "hero": {
-    "eyebrow": "Fomin — websites · bots · scripts",
+    "eyebrow": "Independent development",
     "status": "Open for new projects",
-    "title": "A site, a bot, a script —\nfrom idea to launch.",
-    "subtitle": "I build websites, Telegram bots and Python scripts, start to finish. Fast, no fluff, with a clear price before work begins.",
-    "ctaPrimary": "Message on Telegram",
-    "ctaSecondary": "See pricing",
+    "title": "Websites, Telegram bots,\nand Python scripts.",
+    "subtitle": "I develop digital tools to an agreed brief. We confirm the scope, price, and delivery schedule before work begins.",
+    "ctaPrimary": "Discuss your project",
+    "ctaSecondary": "View starting prices",
     "facts": [
       {
         "value": "2–7",
@@ -43,31 +47,17 @@
       }
     ]
   },
-  "marquee": [
-    "First 4 orders are free",
-    "50% upfront",
-    "Websites",
-    "Telegram bots",
-    "Python scripts",
-    "Card / USDT"
-  ],
-  "promo": {
-    "eyebrow": "Limited offer",
-    "title": "First 4 orders — free",
-    "text": "Building up a portfolio: the first 4 projects are free of charge. The only condition — the finished work can be shown as a portfolio case.",
-    "cta": "Claim a spot"
-  },
   "services": {
-    "eyebrow": "Services & pricing",
-    "title": "Transparent pricing, no surprises",
-    "note": "Prices shown are for the base version. Any extra functionality is scoped separately and added on top.",
+    "eyebrow": "Services and starting prices",
+    "title": "Development services and pricing",
+    "note": "Listed prices cover the base scope. I confirm the cost of additional features after discussing your requirements.",
     "expandLabel": "What can be added",
     "collapseLabel": "Collapse",
     "items": [
       {
         "name": "Telegram bot",
         "price": "from $25",
-        "description": "Bot + a simple admin panel — base version. Payments, broadcasts or integrations are quoted separately.",
+        "description": "The base version includes a bot and a simple admin panel. Payments, broadcasts, and integrations are quoted separately.",
         "extras": [
           "Payment acceptance",
           "Broadcasts & notifications",
@@ -78,7 +68,7 @@
       {
         "name": "Website",
         "price": "from $75",
-        "description": "A landing page or business site, built to spec. Domain is not included — you purchase and connect it yourself.",
+        "description": "A landing page or business website built to an agreed brief. Domain registration is not included.",
         "extras": [
           "Responsive layout",
           "SEO setup",
@@ -89,7 +79,7 @@
       {
         "name": "Python script",
         "price": "$50–200",
-        "description": "Automation, scraping, integrations between services. Exact price only after discussing the task.",
+        "description": "Automation, web scraping, or integrations between services. I confirm the price after reviewing the task.",
         "extras": [
           "Website scraping",
           "Report automation",
@@ -100,7 +90,7 @@
       {
         "name": "Ongoing support",
         "price": "from $20/mo",
-        "description": "Regular updates, fixes and maintenance for a bot, site or script already in production.",
+        "description": "Updates, fixes, and maintenance for an existing bot, website, or script.",
         "extras": [
           "Hourly fixes",
           "Monitoring & backups",
@@ -111,65 +101,65 @@
     ]
   },
   "siteCard": {
-    "eyebrow": "This site",
-    "title": "The site you're looking at is a work sample",
-    "text": "Three languages, responsive layout, animations, SEO and deployment — all built from scratch. This is roughly what the “Website from $75” project looks like.",
-    "cta": "I want one like this"
+    "eyebrow": "Portfolio project",
+    "title": "This website is part of my portfolio",
+    "text": "The site includes three language versions, responsive layouts, search metadata, and working contact links. It shows how I present a project with clear scope and practical details.",
+    "cta": "Discuss a similar website"
   },
   "process": {
     "eyebrow": "Process",
-    "title": "Four steps from message to launch",
-    "text": "No bureaucracy: you describe the task, you get a price, a deadline and a working result.",
+    "title": "A clear process from brief to delivery",
+    "text": "I review your requirements, confirm the scope and schedule, then share progress before handing over the finished work.",
     "steps": [
       {
         "title": "Request",
-        "text": "Message me on Telegram, Viber or WhatsApp and describe the task in your own words.",
+        "text": "Send a short description of the task through Telegram, Viber, or WhatsApp.",
         "meta": "15 minutes"
       },
       {
         "title": "Price & deadline",
-        "text": "I ask a few questions, then fix the price and delivery date before any work starts.",
+        "text": "I clarify requirements and confirm the price and delivery date before development begins.",
         "meta": "same day"
       },
       {
         "title": "Development",
-        "text": "I build and show progress along the way — changes are handled as we go.",
+        "text": "I build the agreed solution and share progress. We review requested changes against the agreed scope.",
         "meta": "2–7 days"
       },
       {
         "title": "Launch",
-        "text": "You get the finished project, a short walkthrough, and I stay reachable.",
+        "text": "I deliver the finished project, explain how to use it, and remain available for agreed follow-up support.",
         "meta": "+ support"
       }
     ]
   },
-  "why": {
-    "eyebrow": "How it works",
-    "title": "A growing portfolio, built in the open",
-    "text": "I show both finished websites and projects and the process behind them: the price and timeline are agreed upfront, with clear communication at every stage.",
+    "why": {
+    "eyebrow": "Working terms",
+    "title": "Clear terms at every stage",
+    "text": "I agree the scope, price, and delivery date before development begins, then share progress as the work moves forward.",
     "points": [
       {
         "title": "Price set upfront",
-        "text": "Cost and timeline are fixed before work starts — no surprises along the way."
+        "text": "I confirm the cost and schedule before work starts, then follow the agreed plan."
       },
       {
         "title": "Always reachable",
-        "text": "Viber, WhatsApp or Telegram — quick replies at every stage."
+        "text": "Choose Viber, WhatsApp, or Telegram for project communication."
       },
       {
         "title": "Stack fits the task",
-        "text": "Technology is chosen for the goal, not forced to fit a template."
+        "text": "I choose technologies to suit the requirements of each project."
       },
       {
         "title": "Working result",
-        "text": "You get a finished product you can actually use, not an 'almost done' draft."
+        "text": "I deliver the agreed features in a usable, finished state."
       }
     ]
   },
   "payment": {
     "eyebrow": "Payment",
-    "title": "50% upfront",
-    "text": "Half the cost before work starts, the rest once the finished result is delivered.",
+    "title": "50% deposit",
+    "text": "Half of the agreed amount is paid before work begins. The balance is due when I deliver the finished project.",
     "methods": [
       {
         "label": "Bank card"
@@ -181,20 +171,20 @@
   },
   "faq": {
     "eyebrow": "Questions",
-    "title": "Frequently asked",
-    "text": "If your question isn't here, just message me — I'll answer personally.",
+    "title": "Common questions",
+    "text": "For a project-specific estimate, send a short description of your requirements.",
     "items": [
       {
         "q": "How much does a website or bot cost?",
-        "a": "A Telegram bot starts at $25 for the base version with a simple admin panel. A website starts at $75 (domain purchased separately). A Python script is $50–200 depending on the task. The exact price is set before work begins, after a short discussion."
+        "a": "A Telegram bot starts at $25 for the base version with a simple admin panel. A website starts at $75, with domain registration purchased separately. A Python script costs $50–200 depending on the task. I confirm the final price after discussing the requirements."
       },
       {
         "q": "How does payment work?",
         "a": "50% upfront before work starts, the rest once the finished result is delivered. I accept bank card payments or USDT (TRC20 network)."
       },
       {
-        "q": "What does “first 4 orders are free” mean?",
-        "a": "I'm building up a portfolio, so the first 4 projects are free of charge. The only condition is that the finished work can be shown as a portfolio case. Spots are limited."
+        "q": "What is included in the starting price?",
+        "a": "The starting price covers the base scope described for each service. I agree the requirements before work begins. Additional features and integrations are quoted separately."
       },
       {
         "q": "How long does a project take?",
@@ -202,40 +192,42 @@
       },
       {
         "q": "Are domain and hosting included in the website price?",
-        "a": "No, you buy the domain yourself so it's registered in your name. Hosting for simple sites is usually free (Vercel) — I set it up and connect your domain."
+        "a": "Domain registration is separate, so the domain remains in your name. Simple websites can usually be hosted on Vercel. I can configure the hosting and connect your domain."
       },
       {
         "q": "What if I need changes after delivery?",
-        "a": "Small fixes within the agreed scope are included. For ongoing maintenance there's a support plan from $20 per month."
+        "a": "Small fixes within the agreed scope are included. Ongoing maintenance is available from $20 per month."
       }
     ]
   },
   "contacts": {
     "eyebrow": "Contact",
-    "title": "Let's talk about your project",
-    "text": "Describe what you need — I'll work out the cost and suggest a solution.",
+    "title": "Discuss your project",
+    "text": "Describe the task and the result you need. We can then agree the scope, schedule, and price.",
     "viberLabel": "Viber",
     "whatsappLabel": "WhatsApp",
     "telegramLabel": "Telegram",
-    "copyHint": "Click to copy",
-    "copied": "Copied"
+    "copyHint": "Copy contact details",
+    "copied": "Contact details copied",
+    "copyFailed": "Could not copy contact details"
   },
   "mobileCta": {
-    "label": "Message on Telegram",
-    "hint": "Reply within an hour"
+    "label": "Discuss your project",
+    "hint": "Typical response within an hour"
   },
   "footer": {
-    "tagline": "Websites · bots · scripts",
+    "tagline": "Websites · Telegram bots · Python scripts",
+    "languageLabel": "Footer language switcher",
     "rights": "© 2026 Fomin. All rights reserved."
   },
   "projects": {
-    "eyebrow": "Finished project",
-    "title": "A case study you can explore right now",
-    "intro": "Real projects, direct links and screenshots — so you can explore the finished result for yourself.",
+    "eyebrow": "Selected work",
+    "title": "Projects built for real use",
+    "intro": "Explore live projects and screenshots to review the work directly.",
     "browserLabel": "developer portfolio",
-    "label": "Portfolio · indie development",
-    "projectTitle": "Evnank — a 2D game developer portfolio",
-    "projectText": "A portfolio for an indie developer building games from scratch with C++ and SFML. It presents a finished platformer with a built-in level editor and a larger remake in development. The site pairs a distinctive pixel-art look with dedicated game pages and direct GitHub and download links.",
+    "label": "Portfolio · independent game development",
+    "projectTitle": "Evnank: a 2D game developer portfolio",
+    "projectText": "A portfolio for an independent developer working with C++ and SFML. It presents a completed platformer with a level editor, a remake in development, dedicated game pages, and links to GitHub and downloads.",
     "tags": [
       "C++",
       "SFML",
@@ -243,7 +235,7 @@
       "Level editor"
     ],
     "detailsLabel": "Project technologies and features",
-    "cta": "Visit the project site",
+    "cta": "View the project website",
     "screenshots": {
       "home": "Evnank homepage",
       "game": "2D Platformer project page"
@@ -251,8 +243,8 @@
   },
   "beautyShowcase": {
     "eyebrow": "Concept website · Beauty",
-    "title": "A themed website for a beauty studio",
-    "description": "A concept salon website in Odesa, with service pricing, stylist profiles, a work gallery and an online-booking flow. Its warm visual identity brings a coastal feel together with a clear path to booking.",
+    "title": "A concept site for a beauty studio",
+    "description": "This concept site presents salon services, prices, stylist profiles, a work gallery, and an online booking flow. The visual direction uses a warm coastal palette and a clear route to booking.",
     "featuresLabel": "Concept website features",
     "features": [
       "RU / UA / EN",

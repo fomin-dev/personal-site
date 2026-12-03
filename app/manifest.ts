@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Fomin — websites, bots and scripts",
+    name: "Fomin: websites, bots and scripts",
     short_name: "fomin()",
     description:
       "Websites, Telegram bots and Python scripts, built to spec. Fixed price, 50% upfront.",

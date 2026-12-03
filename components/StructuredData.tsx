@@ -106,7 +106,7 @@ export async function StructuredData({ locale }: { locale: string }) {
   return (
     <script
       type="application/ld+json"
-      // Static, locale-scoped JSON built above — no user input reaches it.
+      // Static, locale-scoped JSON built above. No user input reaches it.
       dangerouslySetInnerHTML={{
         __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
       }}

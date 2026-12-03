@@ -13,44 +13,38 @@ export function WhyMe() {
   return (
     <section
       id="why"
-      className="relative overflow-hidden bg-ink py-16 text-paper sm:py-24"
+      aria-labelledby="why-title"
+      className="bg-ink py-16 text-paper sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-          backgroundSize: "22px 22px",
-        }}
-      />
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-10">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
           <div>
-            <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-red">
+            <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-paper/75">
               {t("eyebrow")}
             </p>
-            <h2 className="font-display balance text-3xl font-semibold leading-tight sm:text-4xl">
+            <h2
+              id="why-title"
+              className="font-display balance max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl"
+            >
               {t("title")}
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-paper/70 sm:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-paper/75 sm:text-base">
             {t("text")}
           </p>
         </Reveal>
 
-        <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-4">
-          {points.map((point, i) => (
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:gap-x-14">
+          {points.map((point) => (
             <Reveal
+              as="article"
               key={point.title}
-              delay={i * 90}
-              className="group flex flex-col gap-3 border-t border-paper/15 pt-5 transition-colors hover:border-red"
+              className="border-t border-paper/20 pt-4"
             >
-              <span className="font-display text-3xl font-semibold text-red">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-base font-semibold">{point.title}</h3>
-              <p className="text-sm leading-relaxed text-paper/70">
+              <h3 className="font-display text-xl font-semibold sm:text-2xl">
+                {point.title}
+              </h3>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/75 sm:text-base">
                 {point.text}
               </p>
             </Reveal>

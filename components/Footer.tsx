@@ -18,13 +18,13 @@ export function Footer() {
           href={CONTACTS.telegramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline text-sm font-semibold text-muted transition-colors hover:text-red"
+          className="link-underline inline-flex min-h-11 items-center text-sm font-semibold text-muted transition-colors hover:text-red"
         >
           {CONTACTS.telegramHandle}
         </a>
 
         <div className="flex flex-col items-start gap-4 sm:items-end">
-          <LanguageSwitcher />
+          <LanguageSwitcher ariaLabel={t("languageLabel")} />
           <p className="text-xs text-muted">{t("rights")}</p>
         </div>
       </div>

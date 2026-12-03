@@ -1,8 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/Header";
-import { Marquee } from "@/components/Marquee";
 import { Hero } from "@/components/Hero";
-import { PromoBanner } from "@/components/PromoBanner";
 import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
 import { BeautyShowcase } from "@/components/BeautyShowcase";
@@ -25,16 +23,9 @@ export default async function Home({
 
   return (
     <>
-      {/* Scroll-reveal and float animations are opt-in; keep content visible without JS */}
-      <noscript>
-        <style>{`.reveal,.hero-line,.hero-fade{opacity:1!important;transform:none!important}`}</style>
-      </noscript>
-
       <Header />
-      <Marquee />
-      <main className="flex-1 pb-20 md:pb-0">
+      <main className="flex-1 pb-24 md:pb-0">
         <Hero />
-        <PromoBanner />
         <Services />
         <Projects />
         <BeautyShowcase />

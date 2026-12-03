@@ -6,9 +6,11 @@ import { CONTACTS } from "@/lib/contacts";
 import { ViberIcon, WhatsAppIcon, TelegramIcon, CopyIcon, CheckIcon } from "./icons";
 import { Reveal } from "./Reveal";
 
+type CopyStatus = { key: string; status: "success" | "error" } | null;
+
 export function Contacts() {
   const t = useTranslations("contacts");
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>(null);
 
   const channels = [
     {
@@ -37,26 +39,36 @@ export function Contacts() {
     },
   ];
 
-  const handleCopy = (
-    event: React.MouseEvent<HTMLButtonElement>,
-    key: string,
-    value: string,
-  ) => {
-    event.preventDefault();
-    event.stopPropagation();
-    navigator.clipboard?.writeText(value).then(() => {
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey((current) => (current === key ? null : current)), 1600);
-    });
+  const handleCopy = async (key: string, value: string) => {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API is unavailable");
+      }
+      await navigator.clipboard.writeText(value);
+      setCopyStatus({ key, status: "success" });
+    } catch {
+      setCopyStatus({ key, status: "error" });
+    }
+
+    window.setTimeout(() => {
+      setCopyStatus((current) => (current?.key === key ? null : current));
+    }, 2400);
   };
 
   return (
-    <section id="contacts" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <section
+      id="contacts"
+      aria-labelledby="contacts-title"
+      className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24"
+    >
       <Reveal className="mb-10 max-w-2xl sm:mb-12">
-        <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-red">
+        <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
           {t("eyebrow")}
         </p>
-        <h2 className="font-display balance text-3xl font-semibold leading-tight sm:text-4xl">
+        <h2
+          id="contacts-title"
+          className="font-display balance text-3xl font-semibold leading-tight sm:text-4xl"
+        >
           {t("title")}
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
@@ -64,42 +76,54 @@ export function Contacts() {
         </p>
       </Reveal>
 
-      <Reveal className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
+      <Reveal className="grid border-y border-line sm:grid-cols-3">
         {channels.map(({ key, label, sub, copyValue, href, Icon }) => {
-          const isCopied = copiedKey === key;
+          const status = copyStatus?.key === key ? copyStatus.status : null;
+          const statusMessage =
+            status === "success"
+              ? t("copied")
+              : status === "error"
+                ? t("copyFailed")
+                : "";
+
           return (
-            <a
+            <article
               key={key}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative flex flex-col gap-5 bg-card p-6 transition-colors hover:bg-ink sm:p-8"
+              className="grid grid-cols-[minmax(0,1fr)_3rem] gap-x-4 gap-y-3 border-b border-line py-5 sm:border-b-0 sm:border-r sm:px-5 sm:py-6 first:sm:pl-0 last:sm:border-r-0 last:sm:pr-0"
             >
-              <div className="flex items-start justify-between gap-3">
-                <Icon className="h-7 w-7 text-red transition-colors" />
-                <button
-                  type="button"
-                  onClick={(e) => handleCopy(e, key, copyValue)}
-                  aria-label={t("copyHint")}
-                  title={t("copyHint")}
-                  className="relative flex h-8 w-8 shrink-0 items-center justify-center border border-line text-muted opacity-0 transition-all hover:border-red hover:text-red group-hover:opacity-100 group-hover:border-paper/30 group-hover:text-paper/70 group-hover:hover:border-red group-hover:hover:text-red"
-                >
-                  {isCopied ? (
-                    <CheckIcon className="h-4 w-4" />
-                  ) : (
-                    <CopyIcon className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
-              <div>
-                <div className="text-base font-semibold transition-colors group-hover:text-paper">
-                  {label}
-                </div>
-                <div className="text-sm text-muted transition-colors group-hover:text-paper/70">
-                  {isCopied ? t("copied") : sub}
-                </div>
-              </div>
-            </a>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-11 min-w-0 items-center gap-4 text-ink transition-colors hover:text-red"
+              >
+                <Icon aria-hidden="true" className="h-7 w-7 shrink-0 text-red" />
+                <span className="min-w-0">
+                  <span className="block text-base font-semibold">{label}</span>
+                  <span className="block truncate text-sm text-muted">{sub}</span>
+                </span>
+              </a>
+              <button
+                type="button"
+                onClick={() => void handleCopy(key, copyValue)}
+                aria-label={`${status === "success" ? t("copied") : t("copyHint")}: ${label}`}
+                title={statusMessage || `${t("copyHint")}: ${label}`}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-line text-muted transition-colors hover:border-red hover:text-red active:bg-paper-2"
+              >
+                {status === "success" ? (
+                  <CheckIcon aria-hidden="true" className="h-4 w-4" />
+                ) : (
+                  <CopyIcon aria-hidden="true" className="h-4 w-4" />
+                )}
+              </button>
+              <p
+                className="col-span-2 min-h-5 text-xs text-muted"
+                role="status"
+                aria-live="polite"
+              >
+                {statusMessage}
+              </p>
+            </article>
           );
         })}
       </Reveal>

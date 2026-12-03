@@ -1,4 +1,4 @@
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
@@ -8,20 +8,28 @@ const LABELS: Record<string, string> = {
   en: "EN",
 };
 
-export function LanguageSwitcher({ className = "" }: { className?: string }) {
+export function LanguageSwitcher({
+  className = "",
+  ariaLabel,
+}: {
+  className?: string;
+  ariaLabel?: string;
+}) {
+  const t = useTranslations("nav");
   const activeLocale = useLocale();
 
   return (
-    <div
-      className={`flex items-center gap-1 text-xs font-semibold tracking-wide ${className}`}
+    <nav
+      aria-label={ariaLabel ?? t("languageLabel")}
+      className={`flex items-center gap-0.5 text-xs font-semibold tracking-wide ${className}`}
     >
-      {routing.locales.map((locale, i) => (
-        <span key={locale} className="flex items-center gap-1">
+      {routing.locales.map((locale, index) => (
+        <span key={locale} className="flex items-center gap-0.5">
           <Link
             href="/"
             locale={locale}
-            aria-current={locale === activeLocale ? "true" : undefined}
-            className={`px-1.5 py-1 transition-colors ${
+            aria-current={locale === activeLocale ? "page" : undefined}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center px-2 transition-colors ${
               locale === activeLocale
                 ? "text-red"
                 : "text-muted hover:text-ink"
@@ -29,11 +37,13 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           >
             {LABELS[locale]}
           </Link>
-          {i < routing.locales.length - 1 && (
-            <span className="text-line">/</span>
+          {index < routing.locales.length - 1 && (
+            <span aria-hidden="true" className="text-line">
+              /
+            </span>
           )}
         </span>
       ))}
-    </div>
+    </nav>
   );
 }

@@ -9,9 +9,9 @@ export function Payment() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal className="flex flex-col gap-8 border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-        <div className="max-w-xl">
-          <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-red">
+      <Reveal className="grid gap-8 border-y border-line py-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
+        <div className="max-w-2xl">
+          <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
             {t("eyebrow")}
           </p>
           <h2 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
@@ -21,16 +21,13 @@ export function Payment() {
             {t("text")}
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-3">
+        <ul className="grid gap-2 text-sm font-semibold sm:grid-cols-2 lg:gap-5">
           {methods.map((method) => (
-            <span
-              key={method.label}
-              className="border border-ink px-4 py-2.5 text-sm font-semibold"
-            >
+            <li key={method.label} className="border-b border-line py-3">
               {method.label}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </Reveal>
     </section>
   );
