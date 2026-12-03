@@ -18,7 +18,7 @@ const NAV_ITEMS = [
 export function Header() {
   const t = useTranslations("nav");
   const [active, setActive] = useState<string | null>(null);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
     const sections = NAV_ITEMS.map(({ id }) =>
@@ -44,14 +44,11 @@ export function Header() {
     try {
       savedTheme = window.localStorage.getItem("fomin-theme");
     } catch {
-      // Keep the system theme when browser storage is unavailable.
+      // The site keeps its dark default when browser storage is unavailable.
     }
 
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
     const nextTheme =
-      savedTheme === "dark" || savedTheme === "light" ? savedTheme : systemTheme;
+      savedTheme === "dark" || savedTheme === "light" ? savedTheme : "dark";
 
     document.documentElement.dataset.theme = nextTheme;
     setTheme(nextTheme);
@@ -69,13 +66,15 @@ export function Header() {
   };
 
   const linkClass = (id: string) =>
-    "inline-flex min-h-11 items-center link-underline transition-colors " +
-    (active === id ? "text-red" : "hover:text-ink");
+    "inline-flex min-h-11 items-center px-3 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors " +
+    (active === id
+      ? "bg-red text-paper"
+      : "text-muted hover:bg-paper-2 hover:text-ink");
   const getLinkLabel = (key: (typeof NAV_ITEMS)[number]["key"]) =>
     key === "portfolio" ? t("portfolio") : t(key);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:gap-4 sm:px-8 sm:py-4">
         <a href="#top" aria-label={t("backToTop")} className="inline-flex min-h-11 shrink-0 items-center">
           <Logo className="text-lg sm:text-xl" />
@@ -83,7 +82,7 @@ export function Header() {
 
         <nav
           aria-label={t("mainLabel")}
-          className="hidden items-center gap-4 text-sm font-medium text-muted xl:flex"
+          className="hidden items-center gap-1 xl:flex"
         >
           {NAV_ITEMS.map(({ id, key }) => (
             <a
@@ -132,7 +131,7 @@ export function Header() {
       <div className="flex items-center gap-2 border-t border-line px-4 sm:px-8 xl:hidden">
         <nav
           aria-label={t("sectionsLabel")}
-          className="no-scrollbar -mx-1 flex min-w-0 flex-1 items-center gap-3 overflow-x-auto px-1 text-xs font-semibold uppercase tracking-wide text-muted"
+          className="no-scrollbar -mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted"
         >
           {NAV_ITEMS.map(({ id, key }) => (
             <a
@@ -140,10 +139,10 @@ export function Header() {
               href={"#" + id}
               aria-current={active === id ? "location" : undefined}
               className={
-                "relative inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-1 transition-colors " +
+                "inline-flex min-h-10 shrink-0 items-center whitespace-nowrap px-3 transition-colors " +
                 (active === id
-                  ? "text-red after:absolute after:inset-x-0 after:bottom-2 after:h-px after:bg-red"
-                  : "hover:text-ink")
+                  ? "bg-red text-paper"
+                  : "text-muted hover:bg-paper-2 hover:text-ink")
               }
             >
               {getLinkLabel(key)}
