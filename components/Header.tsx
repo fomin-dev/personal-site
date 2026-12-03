@@ -25,7 +25,7 @@ export function Header() {
     const updateActiveSection = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const marker = window.innerHeight * 0.3;
+        const marker = window.innerHeight * 0.4;
         let current: string | null = null;
         for (const { id } of NAV_ITEMS) {
           const section = document.getElementById(id);
