@@ -3,6 +3,12 @@ import { CONTACTS } from "@/lib/contacts";
 
 type Fact = { value: string; label: string };
 
+const routes = [
+  { label: "WEB", href: "#portfolio" },
+  { label: "TG BOT", href: "#services" },
+  { label: "PYTHON", href: "#process" },
+];
+
 export function Hero() {
   const t = useTranslations("hero");
   const lines = t("title").split("\n");
@@ -62,12 +68,9 @@ export function Hero() {
           </div>
         </div>
 
-        <aside
-          aria-hidden="true"
-          className="relative isolate min-h-[18rem] overflow-hidden border border-ink bg-ink text-paper sm:min-h-[25rem] lg:min-h-[31rem]"
-        >
-          <div className="absolute inset-0 opacity-[0.14]">
-            <svg className="h-full w-full" aria-hidden="true">
+        <aside className="relative isolate min-h-[19rem] overflow-hidden border border-ink bg-ink text-paper sm:min-h-[25rem] lg:min-h-[31rem]">
+          <div className="absolute inset-0 opacity-[0.15]" aria-hidden="true">
+            <svg className="h-full w-full">
               <defs>
                 <pattern id="hero-grid" width="32" height="32" patternUnits="userSpaceOnUse">
                   <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" strokeWidth="1" />
@@ -76,14 +79,11 @@ export function Hero() {
               <rect width="100%" height="100%" fill="url(#hero-grid)" />
             </svg>
           </div>
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-paper/20 sm:-right-20 sm:-top-20 sm:h-80 sm:w-80" />
-          <div className="absolute -right-7 -top-7 h-48 w-48 rounded-full border border-paper/20 sm:-right-9 sm:-top-9 sm:h-64 sm:w-64" />
-          <div className="absolute right-5 top-5 h-3 w-3 rounded-full bg-red sm:right-8 sm:top-8" />
 
-          <div className="relative flex min-h-[18rem] flex-col justify-between p-5 sm:min-h-[25rem] sm:p-8 lg:min-h-[31rem]">
+          <div className="relative flex min-h-[19rem] flex-col justify-between p-5 sm:min-h-[25rem] sm:p-8 lg:min-h-[31rem]">
             <div className="flex items-start justify-between gap-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/65 sm:text-xs">
-                independent digital craft
+                FOMIN / DIGITAL STUDIO
               </span>
               <span className="font-mono text-xs text-paper/55">01 — 03</span>
             </div>
@@ -95,22 +95,42 @@ export function Hero() {
               <div className="mt-5 flex items-center gap-3 sm:mt-7">
                 <span className="h-px w-10 bg-red sm:w-14" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/70 sm:text-xs">
-                  code with character
+                  {t("eyebrow")}
                 </span>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 border-t border-paper/25 pt-4 sm:pt-5">
-              {["WEB", "TG BOT", "PYTHON"].map((item, index) => (
-                <div key={item} className={index ? "border-l border-paper/25 pl-3 sm:pl-5" : ""}>
-                  <span className="mb-1 block font-mono text-[9px] text-red sm:text-[10px]">
-                    0{index + 1}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-paper/85 sm:text-xs">
-                    {item}
-                  </span>
-                </div>
-              ))}
+            <div className="relative pt-5">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 600 24"
+                preserveAspectRatio="none"
+                className="absolute inset-x-0 top-0 h-6 w-full text-paper/40"
+              >
+                <path d="M 90 8 H 510" fill="none" stroke="currentColor" strokeWidth="1" />
+                {[90, 300, 510].map((x) => (
+                  <circle key={x} cx={x} cy="8" r="3.5" fill="var(--red)" />
+                ))}
+              </svg>
+              <nav aria-label={t("title")}>
+                <ol className="grid grid-cols-3">
+                  {routes.map((route, index) => (
+                    <li key={route.label} className={index ? "border-l border-paper/25 pl-3 sm:pl-5" : ""}>
+                      <a
+                        href={route.href}
+                        className="group inline-flex min-h-12 flex-col justify-end gap-1 text-paper/75 transition-colors hover:text-red"
+                      >
+                        <span className="font-mono text-[9px] text-red sm:text-[10px]">
+                          0{index + 1}
+                        </span>
+                        <span className="font-mono text-[10px] tracking-[0.12em] sm:text-xs">
+                          {route.label}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
             </div>
           </div>
         </aside>
