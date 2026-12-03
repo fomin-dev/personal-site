@@ -17,7 +17,6 @@ const NAV_ITEMS = [
 
 export function Header() {
   const t = useTranslations("nav");
-  const th = useTranslations("header");
   const [active, setActive] = useState<string | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
@@ -73,7 +72,7 @@ export function Header() {
     "inline-flex min-h-11 items-center link-underline transition-colors " +
     (active === id ? "text-red" : "hover:text-ink");
   const getLinkLabel = (key: (typeof NAV_ITEMS)[number]["key"]) =>
-    key === "portfolio" ? th("portfolio") : t(key);
+    key === "portfolio" ? t("portfolio") : t(key);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
@@ -103,9 +102,9 @@ export function Header() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={th("themeToggle")}
+            aria-label={t("themeToggle")}
             aria-pressed={theme === "dark"}
-            title={th("themeToggle")}
+            title={t("themeToggle")}
             className="inline-flex min-h-11 min-w-11 items-center justify-center border border-line text-muted transition-colors hover:border-red hover:text-red active:bg-paper-2"
           >
             {theme === "dark" ? (
