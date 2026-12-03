@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { CONTACTS } from "@/lib/contacts";
+import { Logo } from "./Logo";
 
 type Fact = { value: string; label: string };
 
@@ -35,7 +36,7 @@ export function Hero() {
         <div className="hero-coordinate absolute right-4 top-4 sm:right-7 sm:top-6">KYIV · UA</div>
 
         <p className="hero-wordmark absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-display font-semibold tracking-[-0.09em]">
-          fomin<span className="text-red">.</span>
+          <Logo />
         </p>
 
         <nav aria-label="Explore the site" className="contents">
