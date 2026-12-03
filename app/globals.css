@@ -293,3 +293,31 @@ main > section:nth-of-type(10)::before { content: "05 / CONTACT"; }
   [id^="service-extras-"]:not([hidden]) { animation: list-step-in .36s cubic-bezier(.2,.7,.2,1) both; }
   .faq-item[open] .faq-answer { animation: list-step-in .32s ease both; }
 }
+
+
+.logo-mark {
+  align-items: baseline;
+  line-height: .82;
+  transition: color .25s ease;
+}
+.logo-letter {
+  display: inline-block;
+  color: var(--ink);
+  transform: translateY(0);
+  transition: color .28s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.logo-dot { color: var(--red); }
+.logo-mark:hover .logo-letter,
+a:focus-visible .logo-mark .logo-letter {
+  transform: translateY(-.07em);
+}
+.logo-mark:hover .logo-letter:nth-child(1),
+a:focus-visible .logo-mark .logo-letter:nth-child(1) { color: var(--red); transition-delay: 0ms; }
+.logo-mark:hover .logo-letter:nth-child(2),
+a:focus-visible .logo-mark .logo-letter:nth-child(2) { color: #ff8a69; transition-delay: 35ms; }
+.logo-mark:hover .logo-letter:nth-child(3),
+a:focus-visible .logo-mark .logo-letter:nth-child(3) { color: #ffc18a; transition-delay: 70ms; }
+.logo-mark:hover .logo-letter:nth-child(4),
+a:focus-visible .logo-mark .logo-letter:nth-child(4) { color: var(--red-dim); transition-delay: 105ms; }
+.logo-mark:hover .logo-letter:nth-child(5),
+a:focus-visible .logo-mark .logo-letter:nth-child(5) { color: var(--red); transition-delay: 140ms; }
