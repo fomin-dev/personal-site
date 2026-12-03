@@ -34,7 +34,7 @@ export function MobileCta() {
     <div
       aria-hidden={!visible}
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-4 transition-transform duration-500 ease-out pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >

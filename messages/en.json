@@ -23,7 +23,9 @@
     "mainLabel": "Main navigation",
     "sectionsLabel": "Section navigation",
     "languageLabel": "Language",
-    "backToTop": "Fomin, back to top"
+    "backToTop": "Fomin, back to top",
+    "portfolio": "Work",
+    "themeToggle": "Toggle color theme"
   },
   "hero": {
     "eyebrow": "Independent development",
@@ -31,7 +33,7 @@
     "title": "Websites, Telegram bots,\nand Python scripts.",
     "subtitle": "I develop digital tools to an agreed brief. We confirm the scope, price, and delivery schedule before work begins.",
     "ctaPrimary": "Discuss your project",
-    "ctaSecondary": "View starting prices",
+    "ctaSecondary": "Prices",
     "facts": [
       {
         "value": "2–7",
@@ -48,7 +50,7 @@
     ]
   },
   "services": {
-    "eyebrow": "Services and starting prices",
+    "eyebrow": "Services and prices",
     "title": "Development services and pricing",
     "note": "Listed prices cover the base scope. I confirm the cost of additional features after discussing your requirements.",
     "expandLabel": "What can be added",
@@ -133,7 +135,7 @@
       }
     ]
   },
-    "why": {
+  "why": {
     "eyebrow": "Working terms",
     "title": "Clear terms at every stage",
     "text": "I agree the scope, price, and delivery date before development begins, then share progress as the work moves forward.",
