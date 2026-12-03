@@ -68,7 +68,7 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="relative isolate min-h-[19rem] overflow-hidden border border-ink bg-ink text-paper sm:min-h-[25rem] lg:min-h-[31rem]">
+        <aside className="hero-map relative isolate min-h-[19rem] overflow-hidden border border-white/20 sm:min-h-[25rem] lg:min-h-[31rem]">
           <div className="absolute inset-0 opacity-[0.15]" aria-hidden="true">
             <svg className="h-full w-full">
               <defs>
@@ -82,10 +82,10 @@ export function Hero() {
 
           <div className="relative flex min-h-[19rem] flex-col justify-between p-5 sm:min-h-[25rem] sm:p-8 lg:min-h-[31rem]">
             <div className="flex items-start justify-between gap-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/65 sm:text-xs">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-65 sm:text-xs">
                 FOMIN / DIGITAL STUDIO
               </span>
-              <span className="font-mono text-xs text-paper/55">01 — 03</span>
+              <span className="font-mono text-xs opacity-55">01 — 03</span>
             </div>
 
             <div className="relative py-7 sm:py-10">
@@ -94,7 +94,7 @@ export function Hero() {
               </p>
               <div className="mt-5 flex items-center gap-3 sm:mt-7">
                 <span className="h-px w-10 bg-red sm:w-14" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/70 sm:text-xs">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-70 sm:text-xs">
                   {t("eyebrow")}
                 </span>
               </div>
@@ -105,7 +105,7 @@ export function Hero() {
                 aria-hidden="true"
                 viewBox="0 0 600 24"
                 preserveAspectRatio="none"
-                className="absolute inset-x-0 top-0 h-6 w-full text-paper/40"
+                className="absolute inset-x-0 top-0 h-6 w-full opacity-40"
               >
                 <path d="M 90 8 H 510" fill="none" stroke="currentColor" strokeWidth="1" />
                 {[90, 300, 510].map((x) => (
@@ -115,10 +115,10 @@ export function Hero() {
               <nav aria-label={t("title")}>
                 <ol className="grid grid-cols-3">
                   {routes.map((route, index) => (
-                    <li key={route.label} className={index ? "border-l border-paper/25 pl-3 sm:pl-5" : ""}>
+                    <li key={route.label} className={index ? "border-l border-white/25 pl-3 sm:pl-5" : ""}>
                       <a
                         href={route.href}
-                        className="group inline-flex min-h-12 flex-col justify-end gap-1 text-paper/75 transition-colors hover:text-red"
+                        className="group inline-flex min-h-12 flex-col justify-end gap-1 opacity-75 transition-colors hover:opacity-100 hover:text-red"
                       >
                         <span className="font-mono text-[9px] text-red sm:text-[10px]">
                           0{index + 1}
