@@ -211,3 +211,8 @@ button:enabled:active {
   --line: #303030;
   --muted: #a5a19b;
 }
+
+.hero-map {
+  background-color: #111111;
+  color: #f4f1ea;
+}
