@@ -12,7 +12,6 @@ export function Footer() {
         <div><Logo className="text-base" /><p className="mt-2 text-xs text-muted">{t("tagline")}</p></div>
         <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex min-h-11 items-center font-mono text-xs text-muted hover:text-red">{CONTACTS.telegramHandle} ↗</a>
         <div className="flex flex-col items-start gap-4 sm:items-end"><LanguageSwitcher ariaLabel={t("languageLabel")} /><p className="font-mono text-[9px] uppercase tracking-wide text-muted">{t("rights")}</p></div>
-        <div className="border-t border-line pt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-muted sm:col-span-3">FOMIN / DIGITAL STUDIO <span className="float-right">KYIV · UA</span></div>
       </Reveal>
     </footer>
   );
