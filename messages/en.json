@@ -175,7 +175,7 @@
         "label": "Bank card"
       },
       {
-        "label": "USDT · TRC20"
+        "label": "USDT | TRC20"
       }
     ]
   },
@@ -228,7 +228,6 @@
   "footer": {
     "tagline": "Websites · Telegram bots · Python scripts",
     "languageLabel": "Footer language switcher",
-    "rights": "© 2026 Fomin. All rights reserved."
   },
   "projects": {
     "eyebrow": "Selected work",
@@ -240,7 +239,6 @@
     "projectText": "A portfolio for an independent developer working with C++ and SFML. It presents a completed platformer with a level editor, a remake in development, dedicated game pages, and links to GitHub and downloads.",
     "tags": [
       "C++",
-      "SFML",
       "2D platformer",
       "Level editor"
     ],
