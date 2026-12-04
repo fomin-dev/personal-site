@@ -47,7 +47,15 @@
         "value": "3",
         "label": "languages"
       }
-    ]
+    ],
+    "controls": {
+      "label": "Appearance controls",
+      "colour": "Colour theme",
+      "type": "Typography style",
+      "spacing": "Section spacing",
+      "radius": "Corner shape",
+      "opacity": "Grid contrast"
+    }
   },
   "services": {
     "eyebrow": "Services and prices",

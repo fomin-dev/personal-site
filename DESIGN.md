@@ -1,26 +1,27 @@
 # Design direction
 
 ## Identity and audience
-Fomin is an independent developer’s portfolio for people considering a website, Telegram bot, Python script, or ongoing technical support. Keep the direct, personal character of the current site while making the work and next step more memorable.
+Fomin is an independent developer’s portfolio for people considering a website, Telegram bot, Python script, or ongoing technical support. Preserve the site's existing facts, copy, project examples, and links while translating the visual language of hipuku.dev to Fomin's own name and red-accent identity.
 
 ## Visual language
-Use a near-black canvas with a quiet, fine grid, thin dividers, and high-contrast white type. Keep vermilion as the single accent for wordmark punctuation, current navigation, section rules, and primary actions. Retain the user-selectable light theme, but make the dark grid the default visual identity.
+Use a near-black canvas with a subtle, fine square grid, thin gray dividers, and high-contrast white type. Vermilion is the single accent: it punctuates the Fomin wordmark and marks active language or availability states. Keep the optional light theme, but make the dark grid the default identity.
 
-Use a large, bold sans-serif wordmark as the main visual anchor. Keep JetBrains Mono for compact navigation counts and technical labels, and a clear sans-serif for headings, service details, and controls. Avoid gradients and decorative cards that compete with real project content.
+Use a bold, oversized sans-serif wordmark as the main visual anchor. Keep JetBrains Mono for compact route labels, navigation counts, and technical metadata; use a clear sans-serif for body copy. Avoid gradients and unnecessary card decoration.
 
 ## Composition
-Make the hero and real project work the visual anchors. Use varied, asymmetric compositions that follow the story: what is offered, examples of the work, how delivery happens, working terms, and contact. Keep prices and scope easy to compare. Use real screenshots and existing links as proof. Avoid filler decoration and repeated generic feature cards.
+Keep the header compact and horizontal, with the small Fomin mark, links to Services, Work, Process, Terms, and FAQ, contact shortcuts, language switch, and a discussion action. On narrow screens, move locale controls into the top header row and allow the route links their own compact row.
+
+Build the hero around a large centered “fomin.” wordmark. Place five outlined capsule links above it and connect them with fine, rounded circuit-like lines that scale with the available viewport height. Add the small vertical identity label at the right edge. Below the wordmark, retain the original role line, service statement, description, availability, five compact appearance controls, and the three project facts. Keep the site's existing service, portfolio, and project sections intact, including the Maison Belle Telegram bot showcase.
 
 ## Motion, themes, and access
-Offer both light and dark themes, with the red accent and contrast adapted for each. Use short transitions to clarify state changes and interaction. Avoid looping or attention-seeking animation. Respect reduced-motion settings. Keep keyboard focus visible, text readable, controls named, and touch targets comfortable.
+Offer both light and dark themes, with the red accent and contrast adapted for each. The hero controls adjust theme, typography, spacing, corner shape, and grid contrast. Use short transitions to clarify state changes, avoid looping or attention-seeking animation, and respect reduced-motion settings. Keep keyboard focus visible, text readable, controls named, and touch targets comfortable.
 
-## Design Read
-Reading this as: an independent developer portfolio for prospective clients, in a direct digital portfolio language, with ENERGY 4 / RHYTHM 3 / MOTION 2.
+## Design read
+An independent developer portfolio in a precise, technical editorial style, with the reference's compact navigation, connected section capsules, oversized wordmark, quiet grid, and restrained interaction—adapted to Fomin's original content and red accent. ENERGY 4 / RHYTHM 3 / MOTION 2.
 
 ## Decision reasons
-- The dark grid makes the identity and portfolio feel like an interactive design-engineering site while retaining readable contrast.
-- Vermilion marks headline emphasis, current navigation, section rules, and primary actions as the single accent.
-- A bold sans-serif voice fits the oversized wordmark; JetBrains Mono stays limited to short technical metadata; body text remains easy to scan.
-- Asymmetric section compositions give projects, pricing, process, and terms different visual weight according to their purpose.
-- A user-controlled theme switch keeps the site comfortable in either viewing preference.
-- Real work screenshots remain the visual proof, avoiding invented client or performance claims.
+- The subtle dark grid and compact technical labels echo the reference without replacing the site's content or identity.
+- The oversized wordmark and connected route capsules establish the same immediate visual hierarchy.
+- Vermilion preserves Fomin's existing red accent and makes key states easy to spot.
+- Controls retain user choice over theme and presentation while keeping the initial view visually quiet.
+- Real projects and screenshots, including Maison Belle, remain the evidence of work; no new client or performance claims are introduced.
