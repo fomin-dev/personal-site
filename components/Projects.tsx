@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Reveal } from "./Reveal";
+import { TelegramBotShowcase } from "./TelegramBotShowcase";
 
 const PROJECT_URL = "https://evnank.vercel.app/";
 
@@ -46,6 +47,7 @@ export function Projects() {
           <figcaption className="mt-3 flex justify-between gap-3 font-mono text-[9px] uppercase tracking-wide text-muted"><span>{t("screenshots.home")}</span><span>CASE 001</span></figcaption>
         </figure>
       </Reveal>
+      <TelegramBotShowcase />
     </section>
   );
 }

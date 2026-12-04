@@ -7,16 +7,30 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CONTACTS } from "@/lib/contacts";
 
 const NAV_ITEMS = [
-  { id: "services", key: "services" },
-  { id: "portfolio", key: "portfolio" },
-  { id: "process", key: "process" },
-  { id: "why", key: "why" },
-  { id: "faq", key: "faq" },
-  { id: "contacts", key: "contacts" },
+  { id: "services", key: "services", count: "04" },
+  { id: "portfolio", key: "portfolio", count: "04" },
+  { id: "process", key: "process", count: "04" },
+  { id: "why", key: "why", count: "04" },
+  { id: "faq", key: "faq", count: "06" },
+  { id: "contacts", key: "contacts", count: "03" },
 ] as const;
+
+function ThemeIcon({ dark }: { dark: boolean }) {
+  return dark ? (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    </svg>
+  ) : (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+    </svg>
+  );
+}
 
 export function Header() {
   const t = useTranslations("nav");
+  const hero = useTranslations("hero");
   const [active, setActive] = useState<string | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">("dark");
 
@@ -49,7 +63,7 @@ export function Header() {
     try { savedTheme = window.localStorage.getItem("fomin-theme"); } catch { /* Keep dark default. */ }
     const nextTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "dark";
     document.documentElement.dataset.theme = nextTheme;
-    setTheme(nextTheme);
+    window.requestAnimationFrame(() => setTheme(nextTheme));
   }, []);
 
   const toggleTheme = () => {
@@ -58,30 +72,34 @@ export function Header() {
     try { window.localStorage.setItem("fomin-theme", nextTheme); } catch { /* The switch works for this page. */ }
     setTheme(nextTheme);
   };
-  const linkClass = (id: string) => "inline-flex min-h-11 items-center border-b px-3 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors " + (active === id ? "border-red text-red" : "border-transparent text-muted hover:text-ink");
   const getLinkLabel = (key: (typeof NAV_ITEMS)[number]["key"]) => key === "portfolio" ? t("portfolio") : t(key);
 
+  const renderNav = (mobile = false) => (
+    <nav aria-label={mobile ? t("sectionsLabel") : t("mainLabel")} className={mobile ? "site-mobile-nav no-scrollbar" : "site-desktop-nav"}>
+      {NAV_ITEMS.map(({ id, key, count }) => (
+        <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={`site-nav-link ${active === id ? "is-active" : ""}`}>
+          <span>{getLinkLabel(key)}</span><sup>{count}</sup>
+        </a>
+      ))}
+      {mobile && <LanguageSwitcher className="ml-auto shrink-0" />}
+    </nav>
+  );
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2 sm:gap-4 sm:px-8">
-        <a href="#top" aria-label={t("backToTop")} className="inline-flex min-h-11 shrink-0 items-center"><Logo className="text-lg sm:text-xl" /></a>
-        <nav aria-label={t("mainLabel")} className="hidden items-center gap-1 xl:flex">
-          {NAV_ITEMS.map(({ id, key }) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={linkClass(id)}>{getLinkLabel(key)}</a>)}
-        </nav>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <LanguageSwitcher className="hidden lg:flex" />
-          <button type="button" onClick={toggleTheme} aria-label={t("themeToggle")} aria-pressed={theme === "dark"} title={t("themeToggle")} className="inline-flex min-h-11 min-w-11 items-center justify-center border border-line text-muted transition-colors hover:border-red hover:text-red">
-            {theme === "dark" ? <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="3.5" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg> : <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" /></svg>}
+    <header className="site-header sticky top-0 z-40">
+      <div className="site-header-inner mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+        <a href="#top" aria-label={t("backToTop")} className="inline-flex min-h-12 shrink-0 items-center"><Logo className="text-[1.35rem] sm:text-2xl" /></a>
+        {renderNav()}
+        <div className="site-header-tools flex shrink-0 items-center gap-2 sm:gap-3">
+          <span className="site-open-status hidden 2xl:inline-flex"><i className="status-dot" aria-hidden="true" />{hero("status")}</span>
+          <LanguageSwitcher className="hidden xl:flex" />
+          <button type="button" onClick={toggleTheme} aria-label={t("themeToggle")} aria-pressed={theme === "dark"} title={t("themeToggle")} className="site-icon-button inline-flex min-h-10 min-w-10 items-center justify-center border border-line text-muted transition-colors hover:border-red hover:text-red">
+            <ThemeIcon dark={theme === "dark"} />
           </button>
-          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center bg-ink px-3 py-2 text-xs font-semibold text-paper transition-colors hover:bg-red sm:px-4 sm:text-sm">{t("cta")}</a>
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="site-header-cta inline-flex min-h-10 items-center justify-center border border-red px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-red hover:text-paper sm:px-4 sm:text-xs">{t("cta")}<span className="ml-2 text-red" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div className="border-t border-line/70 xl:hidden">
-        <nav aria-label={t("sectionsLabel")} className="no-scrollbar mx-auto flex max-w-6xl min-w-0 items-center gap-1 overflow-x-auto px-4 sm:px-8">
-          {NAV_ITEMS.map(({ id, key }) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={"inline-flex min-h-10 shrink-0 items-center whitespace-nowrap border-b px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors " + (active === id ? "border-red text-red" : "border-transparent text-muted hover:text-ink")}>{getLinkLabel(key)}</a>)}
-          <LanguageSwitcher className="ml-auto shrink-0 lg:hidden" />
-        </nav>
-      </div>
+      <div className="site-mobile-nav-shell xl:hidden">{renderNav(true)}</div>
     </header>
   );
 }

@@ -4,23 +4,23 @@
 Fomin is an independent developer’s portfolio for people considering a website, Telegram bot, Python script, or ongoing technical support. Keep the direct, personal character of the current site while making the work and next step more memorable.
 
 ## Visual language
-Use the existing warm paper, deep ink, and vermilion identity. Keep the paper canvas and ink surfaces as the main contrast; reserve vermilion for the strongest headline emphasis, current navigation, and primary action. Preserve the display serif and restrained monospace details, with a readable sans-serif for descriptions and controls.
+Use a near-black canvas with a quiet, fine grid, thin dividers, and high-contrast white type. Keep vermilion as the single accent for wordmark punctuation, current navigation, section rules, and primary actions. Retain the user-selectable light theme, but make the dark grid the default visual identity.
 
-Use Alegreya for expressive display headings, JetBrains Mono for short technical metadata, and the system sans-serif stack for body copy. The contrast between editorial serif headlines and practical product details gives the site its independent maker character.
+Use a large, bold sans-serif wordmark as the main visual anchor. Keep JetBrains Mono for compact navigation counts and technical labels, and a clear sans-serif for headings, service details, and controls. Avoid gradients and decorative cards that compete with real project content.
 
 ## Composition
 Make the hero and real project work the visual anchors. Use varied, asymmetric compositions that follow the story: what is offered, examples of the work, how delivery happens, working terms, and contact. Keep prices and scope easy to compare. Use real screenshots and existing links as proof. Avoid filler decoration and repeated generic feature cards.
 
 ## Motion, themes, and access
-Offer both light and dark themes, with the paper and ink palette adapted for each. Use short transitions to clarify state changes and interaction. Avoid looping or attention-seeking animation. Respect reduced-motion settings. Keep keyboard focus visible, text readable, controls named, and touch targets comfortable.
+Offer both light and dark themes, with the red accent and contrast adapted for each. Use short transitions to clarify state changes and interaction. Avoid looping or attention-seeking animation. Respect reduced-motion settings. Keep keyboard focus visible, text readable, controls named, and touch targets comfortable.
 
 ## Design Read
-Reading this as: an independent developer portfolio for prospective clients, in a bold editorial print language, with ENERGY 3 / RHYTHM 3 / MOTION 2.
+Reading this as: an independent developer portfolio for prospective clients, in a direct digital portfolio language, with ENERGY 4 / RHYTHM 3 / MOTION 2.
 
 ## Decision reasons
-- Paper and ink retain the current Fomin identity and support long-form service details.
-- Vermilion marks the key action and headline emphasis, keeping the single accent recognizable.
-- Alegreya creates a distinct editorial voice; system sans keeps service details easy to scan; JetBrains Mono is limited to technical metadata.
+- The dark grid makes the identity and portfolio feel like an interactive design-engineering site while retaining readable contrast.
+- Vermilion marks headline emphasis, current navigation, section rules, and primary actions as the single accent.
+- A bold sans-serif voice fits the oversized wordmark; JetBrains Mono stays limited to short technical metadata; body text remains easy to scan.
 - Asymmetric section compositions give projects, pricing, process, and terms different visual weight according to their purpose.
-- A user-controlled theme switch respects both palettes and keeps the site comfortable in either viewing preference.
+- A user-controlled theme switch keeps the site comfortable in either viewing preference.
 - Real work screenshots remain the visual proof, avoiding invented client or performance claims.

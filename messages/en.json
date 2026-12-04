@@ -224,8 +224,8 @@
   },
   "projects": {
     "eyebrow": "Selected work",
-    "title": "Projects built for real use",
-    "intro": "Explore live projects and screenshots to review the work directly.",
+    "title": "Selected projects & demos",
+    "intro": "Explore live sites, game projects, and demo interfaces to see the work in action.",
     "browserLabel": "developer portfolio",
     "label": "Portfolio · independent game development",
     "projectTitle": "Evnank: a 2D game developer portfolio",
@@ -242,6 +242,24 @@
       "home": "Evnank homepage",
       "game": "2D Platformer project page"
     }
+  },
+  "telegramBotShowcase": {
+    "eyebrow": "Telegram bot · demo project",
+    "title": "Maison Belle — appointment booking bot",
+    "description": "A sample bot for a fictional beauty studio, with a service catalog, staff list, available time slots, and an admin menu for reviewing demo bookings.",
+    "featuresLabel": "Bot features",
+    "features": [
+      "Services & pricing",
+      "Staff list",
+      "Available slots",
+      "Admin panel"
+    ],
+    "demoNote": "The studio and sample bookings are fictional. The flow may ask for a name and phone number; use test details only. No bookings are sent anywhere.",
+    "imageAlt": "Demo bot showing services, staff, availability, and its menu",
+    "imageCaption": "Demo bot · services and availability",
+    "url": "t.me/maison_belle_demo_bot",
+    "status": "DEMO",
+    "cta": "Open the Telegram bot"
   },
   "beautyShowcase": {
     "eyebrow": "Concept website · Beauty",
