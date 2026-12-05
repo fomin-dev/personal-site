@@ -15,7 +15,7 @@ export function Payment() {
           <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{t("text")}</p>
         </div>
         <ul className="grid gap-x-6 sm:grid-cols-2">
-          {methods.map((method, index) => <li key={method.label} className="flex items-center gap-3 border-b border-line py-3 text-sm font-semibold"><span className="font-mono text-[9px] text-red">0{index + 1}</span>{method.label}</li>)}
+          {methods.map((method) => <li key={method.label} className="flex items-center border-b border-line py-3 text-sm font-semibold">{method.label}</li>)}
         </ul>
       </Reveal>
     </section>

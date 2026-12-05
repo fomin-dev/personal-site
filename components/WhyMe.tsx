@@ -17,9 +17,8 @@ export function WhyMe() {
           <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{t("text")}</p>
         </Reveal>
         <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:gap-x-14">
-          {points.map((point, index) => (
+          {points.map((point) => (
             <Reveal as="article" key={point.title} className="relative border-t border-line pt-4">
-              <span className="mb-4 block font-mono text-[10px] tracking-[0.15em] text-red">POINT — 0{index + 1}</span>
               <h3 className="font-display text-xl font-semibold sm:text-2xl">{point.title}</h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{point.text}</p>
             </Reveal>

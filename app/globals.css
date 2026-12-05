@@ -141,32 +141,6 @@ button:enabled:active { transform: translateY(1px); }
 .hero-map { background-color: transparent; color: var(--ink); }
 
 
-/* Page sections continue the route-map language from the hero. */
-main > section:not(#top)::before {
-  display: flex;
-  align-items: center;
-  min-height: 1.75rem;
-  margin-bottom: 1.25rem;
-  padding: 0 0 .65rem 1rem;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(var(--red), var(--red)) left .2rem bottom calc(.65rem + 1px) / 4px 4px no-repeat;
-  color: var(--muted);
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-main > section:nth-of-type(2)::before { content: "02 / SERVICES"; }
-main > section:nth-of-type(3)::before { content: "01 / WORK — CASE 01"; }
-main > section:nth-of-type(4)::before { content: "01 / WORK — CASE 02"; }
-main > section:nth-of-type(5)::before { content: "01 / WORK — THIS SITE"; }
-main > section:nth-of-type(6)::before { content: "03 / PROCESS"; }
-main > section:nth-of-type(7)::before { content: "04 / ABOUT"; }
-main > section:nth-of-type(8)::before { content: "04 / TERMS — PAYMENT"; }
-main > section:nth-of-type(9)::before { content: "06 / FAQ"; }
-main > section:nth-of-type(10)::before { content: "05 / CONTACT"; }
-
 .price-qualifier {
   display: inline-flex;
   align-items: center;
@@ -381,15 +355,6 @@ body {
   transition: color .18s ease, border-color .18s ease;
 }
 .site-nav-link:hover, .site-nav-link.is-active { color: var(--red); border-color: var(--red); }
-.site-nav-link sup {
-  align-self: center;
-  color: var(--muted);
-  font-size: 8px;
-  font-weight: 400;
-  line-height: 1;
-  transform: translateY(-.2em);
-}
-.site-nav-link.is-active sup { color: var(--red); }
 .site-header-tools { gap: 8px; }
 .site-open-status {
   align-items: center;
@@ -533,10 +498,6 @@ body {
 .site-header-inner { min-height: 48px; max-width: 1600px; gap: clamp(.35rem, 1vw, .9rem); }
 .site-header-brand { gap: clamp(.55rem, 1.1vw, 1rem); }
 .site-header-brand > a { min-height: 42px; }
-.site-header-stats { display: none; align-items: center; gap: 10px; padding-left: 10px; border-left: 1px solid var(--line); }
-.site-header-stat { display: flex; align-items: baseline; gap: 4px; color: var(--muted); font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 7px; line-height: 1.2; white-space: nowrap; }
-.site-header-stat b { color: var(--ink); font-weight: 600; }
-.site-header-stat small { font-size: 7px; }
 .site-desktop-nav { display: none; align-items: center; gap: clamp(.3rem, .9vw, .8rem); min-width: 0; }
 .site-nav-link {
   display: inline-flex;
@@ -554,8 +515,6 @@ body {
   white-space: nowrap;
 }
 .site-nav-link:hover, .site-nav-link.is-active { color: var(--red); border-bottom-color: var(--red); }
-.site-nav-link sup { color: var(--muted); font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 7px; font-weight: 400; }
-.site-nav-link.is-active sup { color: var(--red); }
 .site-header-tools { gap: clamp(.25rem, .75vw, .65rem); }
 .site-social-links { display: flex; align-items: center; gap: 1px; }
 .site-social-link { display: inline-flex; width: 27px; height: 30px; align-items: center; justify-content: center; color: var(--muted); transition: color .16s ease; }
@@ -574,9 +533,6 @@ body {
 @media (min-width: 768px) {
   .site-desktop-nav { display: flex; }
   .site-mobile-nav-shell { display: none; }
-}
-@media (min-width: 1024px) {
-  .site-header-stats { display: flex; }
 }
 @media (min-width: 1200px) {
   .site-header-cta-label { display: inline; }
@@ -680,7 +636,7 @@ body {
   .site-header-inner { min-height: 48px; gap: .35rem; padding-inline: 12px; }
   .site-header-brand { gap: 0; }
   .site-header-brand > a { min-height: 42px; }
-  .site-header-stats, .site-social-links { display: none; }
+  .site-social-links { display: none; }
   .site-header-languages { display: flex; border-left: 0; padding-left: 0; }
   .site-header-tools { gap: 4px; }
   .site-header-cta { min-width: 30px; min-height: 30px; padding-inline: 7px; }

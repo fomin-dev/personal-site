@@ -18,11 +18,11 @@ export function Faq() {
           <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-red">{tNav("cta")}</a>
         </Reveal>
         <div className="border-t border-line">
-          {items.map((item, index) => (
+          {items.map((item) => (
             <Reveal key={item.q}>
               <details className="faq-item group border-b border-line">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-left transition-colors hover:text-red">
-                  <span className="flex gap-4"><span className="pt-0.5 font-mono text-[9px] text-red">0{index + 1}</span><h3 className="text-sm font-semibold leading-snug sm:text-base">{item.q}</h3></span>
+                  <h3 className="text-sm font-semibold leading-snug sm:text-base">{item.q}</h3>
                   <span aria-hidden="true" className="faq-plus mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-line text-sm font-bold transition-[transform,color,border-color] duration-300">+</span>
                 </summary>
                 <p className="faq-answer pb-5 pl-8 pr-10 text-sm leading-relaxed text-muted">{item.a}</p>

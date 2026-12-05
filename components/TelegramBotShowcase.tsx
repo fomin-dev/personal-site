@@ -34,7 +34,7 @@ export function TelegramBotShowcase() {
             <Image src="/portfolio/maison-belle-bot.webp" alt={t("imageAlt")} width={430} height={618} sizes="(max-width: 1024px) 100vw, 430px" className="h-auto w-full max-w-[430px] transition-transform duration-500 group-hover:scale-[1.01]" />
           </a>
         </div>
-        <figcaption className="mt-3 flex justify-between gap-3 font-mono text-[9px] uppercase tracking-wide text-muted"><span>{t("imageCaption")}</span><span>CASE / BOT-01</span></figcaption>
+        <figcaption className="mt-3 font-mono text-[9px] uppercase tracking-wide text-muted">{t("imageCaption")}</figcaption>
       </figure>
     </Reveal>
   );

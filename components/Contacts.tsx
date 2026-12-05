@@ -33,12 +33,11 @@ export function Contacts() {
         <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t("text")}</p>
       </Reveal>
       <Reveal className="grid border-y border-line sm:grid-cols-3">
-        {channels.map(({ key, label, sub, copyValue, href, Icon }, index) => {
+        {channels.map(({ key, label, sub, copyValue, href, Icon }) => {
           const status = copyStatus?.key === key ? copyStatus.status : null;
           const statusMessage = status === "success" ? t("copied") : status === "error" ? t("copyFailed") : "";
           return (
             <article key={key} className="grid grid-cols-[minmax(0,1fr)_3rem] gap-x-4 gap-y-3 border-b border-line py-5 sm:border-b-0 sm:border-r sm:px-5 sm:py-6 first:sm:pl-0 last:sm:border-r-0 last:sm:pr-0">
-              <span className="col-span-2 font-mono text-[9px] tracking-[0.15em] text-red">CHANNEL / 0{index + 1}</span>
               <a href={href} target="_blank" rel="noopener noreferrer" className="group flex min-h-11 min-w-0 items-center gap-4 text-ink transition-colors hover:text-red">
                 <Icon aria-hidden="true" className="h-6 w-6 shrink-0 text-red" />
                 <span className="min-w-0"><span className="block text-base font-semibold">{label}</span><span className="block truncate text-sm text-muted">{sub}</span></span>

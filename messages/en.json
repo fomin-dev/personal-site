@@ -123,23 +123,19 @@
     "steps": [
       {
         "title": "Request",
-        "text": "Send a short description of the task through Telegram, Viber, or WhatsApp.",
-        "meta": "15 minutes"
+        "text": "Send a short description of the task through Telegram, Viber, or WhatsApp."
       },
       {
         "title": "Price & deadline",
-        "text": "I clarify requirements and confirm the price and delivery date before development begins.",
-        "meta": "same day"
+        "text": "I clarify requirements and confirm the price and delivery date before development begins."
       },
       {
         "title": "Development",
-        "text": "I build the agreed solution and share progress. We review requested changes against the agreed scope.",
-        "meta": "2–7 days"
+        "text": "I build the agreed solution and share progress. We review requested changes against the agreed scope."
       },
       {
         "title": "Launch",
-        "text": "I deliver the finished project, explain how to use it, and remain available for agreed follow-up support.",
-        "meta": "+ support"
+        "text": "I deliver the finished project, explain how to use it, and remain available for agreed follow-up support."
       }
     ]
   },

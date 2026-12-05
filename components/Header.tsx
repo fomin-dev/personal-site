@@ -7,22 +7,18 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CONTACTS } from "@/lib/contacts";
 import { TelegramIcon, ViberIcon, WhatsAppIcon } from "./icons";
 
-type Fact = { value: string; label: string };
-
 const NAV_ITEMS = [
-  { id: "services", key: "services", count: "04" },
-  { id: "portfolio", key: "portfolio", count: "04" },
-  { id: "process", key: "process", count: "04" },
-  { id: "why", key: "why", count: "04" },
-  { id: "faq", key: "faq", count: "06" },
+  { id: "services", key: "services" },
+  { id: "portfolio", key: "portfolio" },
+  { id: "process", key: "process" },
+  { id: "why", key: "why" },
+  { id: "faq", key: "faq" },
 ] as const;
 
 export function Header() {
   const t = useTranslations("nav");
-  const hero = useTranslations("hero");
   const contacts = useTranslations("contacts");
   const [active, setActive] = useState<string | null>(null);
-  const facts = hero.raw("facts") as Fact[];
 
   useEffect(() => {
     let frame = 0;
@@ -56,14 +52,14 @@ export function Header() {
       aria-label={mobile ? t("sectionsLabel") : t("mainLabel")}
       className={mobile ? "site-mobile-nav no-scrollbar" : "site-desktop-nav"}
     >
-      {NAV_ITEMS.map(({ id, key, count }) => (
+      {NAV_ITEMS.map(({ id, key }) => (
         <a
           key={id}
           href={`#${id}`}
           aria-current={active === id ? "location" : undefined}
           className={`site-nav-link ${active === id ? "is-active" : ""}`}
         >
-          <span>{getLinkLabel(key)}</span><sup>{count}</sup>
+          <span>{getLinkLabel(key)}</span>
         </a>
       ))}
     </nav>
@@ -76,13 +72,6 @@ export function Header() {
           <a href="#top" aria-label={t("backToTop")} className="inline-flex items-center">
             <Logo className="text-[1.35rem] sm:text-2xl" />
           </a>
-          <div className="site-header-stats" aria-label={hero("eyebrow")}>
-            {[facts[0], facts[2]].map((fact) => (
-              <span key={fact.label} className="site-header-stat">
-                <b>{fact.value}</b><small>{fact.label}</small>
-              </span>
-            ))}
-          </div>
         </div>
         {renderNav()}
         <div className="site-header-tools flex shrink-0 items-center">

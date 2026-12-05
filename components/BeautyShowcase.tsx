@@ -15,8 +15,8 @@ export function BeautyShowcase() {
           <a href={BEAUTY_URL} target="_blank" rel="noopener noreferrer" className="absolute inset-0 block" aria-label={`${t("imageAlt")}: ${t("cta")}`}>
             <Image src="/portfolio/beauty-studio-home.webp" alt={t("imageAlt")} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]" />
           </a>
-          <span className="absolute inset-x-0 top-0 flex min-h-11 items-center justify-between gap-3 border-b border-line bg-paper/90 px-4 font-mono text-[9px] text-muted backdrop-blur sm:px-5 sm:text-[10px]">
-            <span>beauty-studio-fomin.vercel.app</span><span className="text-red">LIVE ↗</span>
+          <span className="absolute inset-x-0 top-0 flex min-h-11 items-center gap-3 border-b border-line bg-paper/90 px-4 font-mono text-[9px] text-muted backdrop-blur sm:px-5 sm:text-[10px]">
+            <span>beauty-studio-fomin.vercel.app</span>
           </span>
           <span className="absolute bottom-4 left-4 max-w-[38%] border border-line bg-paper/90 px-3 py-2 font-mono text-[9px] font-semibold uppercase leading-tight tracking-[0.12em] text-ink backdrop-blur sm:bottom-6 sm:left-6 sm:max-w-none sm:text-[10px]">{t("imageCaption")}</span>
           <a href={BEAUTY_URL} target="_blank" rel="noopener noreferrer" className="absolute bottom-4 right-4 z-10 block aspect-[4/3] w-[40%] overflow-hidden border border-ink bg-paper transition-transform hover:-translate-y-1 sm:bottom-6 sm:right-6 sm:w-[34%]" aria-label={`${t("galleryAlt")}: ${t("cta")}`}>

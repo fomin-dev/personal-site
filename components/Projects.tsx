@@ -34,9 +34,7 @@ export function Projects() {
         <figure className="border-t border-line py-4 sm:py-6 lg:border-l lg:border-t-0 lg:pl-6 lg:py-10">
           <div className="overflow-hidden border border-line">
             <div className="flex min-h-10 items-center justify-between gap-3 border-b border-line bg-paper-2 px-3 sm:px-4">
-              <span className="flex items-center gap-1.5" aria-hidden="true"><i className="h-1.5 w-1.5 rounded-full bg-red" /><i className="h-1.5 w-1.5 rounded-full bg-muted/50" /><i className="h-1.5 w-1.5 rounded-full bg-muted/30" /></span>
               <span className="truncate font-mono text-[9px] text-muted sm:text-[10px]">evnank.vercel.app</span>
-              <span className="font-mono text-[9px] text-red">LIVE ↗</span>
             </div>
             <a href={PROJECT_URL} target="_blank" rel="noopener noreferrer" aria-label={`${t("screenshots.home")}: ${t("cta")}`} className="group block overflow-hidden bg-[#102034]">
               <div className="relative aspect-[7/6] w-full">
@@ -44,7 +42,7 @@ export function Projects() {
               </div>
             </a>
           </div>
-          <figcaption className="mt-3 flex justify-between gap-3 font-mono text-[9px] uppercase tracking-wide text-muted"><span>{t("screenshots.home")}</span><span>CASE 001</span></figcaption>
+          <figcaption className="mt-3 font-mono text-[9px] uppercase tracking-wide text-muted">{t("screenshots.home")}</figcaption>
         </figure>
       </Reveal>
       <TelegramBotShowcase />

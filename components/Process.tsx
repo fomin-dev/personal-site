@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Reveal } from "./Reveal";
 
-type Step = { title: string; text: string; meta: string };
+type Step = { title: string; text: string };
 
 export function Process() {
   const t = useTranslations("process");
@@ -16,13 +16,9 @@ export function Process() {
         <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{t("text")}</p>
       </Reveal>
       <ol className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-6">
-        {steps.map((step, index) => (
+        {steps.map((step) => (
           <Reveal as="li" key={step.title} className="flex flex-col border-t border-line pt-4">
-            <div className="relative flex items-center justify-between gap-3">
-              <span aria-hidden="true" className="process-node font-mono text-[10px] tracking-widest text-red">0{index + 1}</span>
-              <span className="font-mono text-[9px] uppercase tracking-wide text-muted">{step.meta}</span>
-            </div>
-            <h3 className="font-display mt-5 text-xl font-semibold sm:text-2xl">{step.title}</h3>
+            <h3 className="font-display text-xl font-semibold sm:text-2xl">{step.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
           </Reveal>
         ))}

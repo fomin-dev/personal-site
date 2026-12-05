@@ -19,12 +19,11 @@ export function SiteCard() {
           <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center gap-3 border border-line px-5 py-3 text-sm font-semibold transition-colors hover:border-red hover:text-red">{t("cta")} <span aria-hidden="true">↗</span></a>
         </div>
         <aside aria-label={t("eyebrow")} className="border border-line bg-paper/70">
-          <div className="flex min-h-10 items-center justify-between border-b border-line px-4 font-mono text-[9px] uppercase tracking-[0.12em] text-muted"><span>PROJECT / 000</span><span className="text-red">● ONLINE</span></div>
           <div className="p-5 sm:p-7">
             <p className="font-mono text-xs text-muted">{DISPLAY_URL}</p>
             <p className="font-display mt-5 text-3xl font-semibold leading-none sm:text-4xl">RU <span className="text-muted/40">/</span> UA <span className="text-muted/40">/</span> EN</p>
             <ul className="mt-7 grid grid-cols-2 gap-x-5 border-t border-line pt-4 font-mono text-[10px] uppercase tracking-wide text-muted sm:grid-cols-3">
-              {STACK.map((item, index) => <li key={item} className="flex items-center gap-2 py-2"><span className="text-red">0{index + 1}</span>{item}</li>)}
+              {STACK.map((item) => <li key={item} className="py-2">{item}</li>)}
             </ul>
           </div>
         </aside>
