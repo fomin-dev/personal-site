@@ -9,6 +9,7 @@ import { TelegramIcon, ViberIcon, WhatsAppIcon } from "./icons";
 
 const NAV_ITEMS = [
   { id: "services", key: "services" },
+  { id: "calculator", key: "calculator" },
   { id: "portfolio", key: "portfolio" },
   { id: "process", key: "process" },
   { id: "why", key: "why" },

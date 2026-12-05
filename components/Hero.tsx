@@ -61,10 +61,6 @@ export function Hero() {
             ))}
           </dl>
         </div>
-
-        <aside className="hero-side-note" aria-hidden="true">
-          <strong>F.</strong><span>{t("eyebrow")}</span>
-        </aside>
       </div>
     </section>
   );

@@ -25,7 +25,8 @@
     "languageLabel": "Language",
     "backToTop": "Fomin, back to top",
     "portfolio": "Work",
-    "themeToggle": "Toggle color theme"
+    "themeToggle": "Toggle color theme",
+    "calculator": "Calculator"
   },
   "hero": {
     "eyebrow": "Independent development",
@@ -109,12 +110,6 @@
         ]
       }
     ]
-  },
-  "siteCard": {
-    "eyebrow": "Portfolio project",
-    "title": "This website is part of my portfolio",
-    "text": "The site includes three language versions, responsive layouts, search metadata, and working contact links. It shows how I present a project with clear scope and practical details.",
-    "cta": "Discuss a similar website"
   },
   "process": {
     "eyebrow": "Process",
@@ -257,11 +252,10 @@
       "Admin panel"
     ],
     "demoNote": "The studio and sample bookings are fictional. The flow may ask for a name and phone number; use test details only. No bookings are sent anywhere.",
-    "imageAlt": "Demo bot showing services, staff, availability, and its menu",
-    "imageCaption": "Demo bot · services and availability",
     "url": "t.me/maison_belle_demo_bot",
     "status": "DEMO",
-    "cta": "Open the Telegram bot"
+    "cta": "Open the Telegram bot",
+    "emulatorCaption": "Try booking yourself: nothing is sent anywhere, it all runs in your browser."
   },
   "beautyShowcase": {
     "eyebrow": "Concept website · Beauty",
@@ -280,5 +274,108 @@
     "cta": "View the demo website",
     "galleryAlt": "Fomin Beauty Studio work gallery",
     "galleryCaption": "Work gallery · Fomin Beauty Studio"
+  },
+  "botEmulator": {
+    "botName": "Maison Belle",
+    "botStatus": "booking bot",
+    "typing": "typing...",
+    "badge": "demo",
+    "logLabel": "Conversation with the demo bot",
+    "greeting": "Hello! This is the booking bot for Maison Belle studio.",
+    "askService": "Choose a service.",
+    "askMaster": "Choose a stylist.",
+    "askSlot": "Choose an available time.",
+    "askName": "What's your name? This is a demo, any name will do.",
+    "namePlaceholder": "Your name",
+    "send": "Send",
+    "defaultName": "Guest",
+    "confirm": "Done, {name}. Booking: {service}, with {master}, {slot}.",
+    "adminNote": "In the admin panel this booking shows up as a separate client card.",
+    "restart": "Run the scenario again",
+    "services": [
+      {
+        "name": "Manicure",
+        "detail": "700 ₴ · 60 min"
+      },
+      {
+        "name": "Haircut",
+        "detail": "900 ₴ · 45 min"
+      },
+      {
+        "name": "Colouring",
+        "detail": "2,200 ₴ · 150 min"
+      },
+      {
+        "name": "Facial",
+        "detail": "1,400 ₴ · 70 min"
+      }
+    ],
+    "masters": [
+      {
+        "name": "Alina",
+        "detail": "nails"
+      },
+      {
+        "name": "Marina",
+        "detail": "hair"
+      },
+      {
+        "name": "Daria",
+        "detail": "skin"
+      }
+    ],
+    "slots": [
+      "Today, 15:00",
+      "Today, 17:30",
+      "Tomorrow, 10:00",
+      "Tomorrow, 12:30"
+    ]
+  },
+  "calculator": {
+    "eyebrow": "Calculator",
+    "title": "Estimate the cost and timeline",
+    "note": "Pick a project type and the features you need. It's a guide: I'll give an exact price and deadline once we've discussed the task.",
+    "stepType": "What do you need",
+    "stepExtras": "Extras",
+    "services": {
+      "bot": "Telegram bot",
+      "site": "Website",
+      "script": "Python script"
+    },
+    "options": {
+      "bot": {
+        "payments": "Accepting payments",
+        "broadcast": "Broadcasts and notifications",
+        "crm": "CRM integration",
+        "languages": "Several languages"
+      },
+      "site": {
+        "seo": "SEO setup",
+        "form": "Request form / CRM",
+        "motion": "Animation and interactivity",
+        "languages": "Several language versions"
+      },
+      "script": {
+        "scraping": "Scraping data from websites",
+        "api": "API integration",
+        "schedule": "Scheduled runs",
+        "reports": "Automated reports"
+      }
+    },
+    "support": "Support after launch",
+    "perMonth": "/mo",
+    "fromPrice": "from ${price}",
+    "from": "from",
+    "result": "Estimate",
+    "days": "{from}–{to} days",
+    "disclaimer": "Price and timeline are preliminary. The domain is paid separately; payment is 50% upfront and the rest on delivery.",
+    "cta": "Send the estimate on Telegram",
+    "message": {
+      "intro": "Hello! I'd like to discuss a project: {service}.",
+      "extras": "Extras needed: {list}.",
+      "noExtras": "Basic version with no extra features.",
+      "estimate": "Calculator estimate: from ${price}, {from}–{to} days.",
+      "support": "I'd also like support after launch."
+    }
   }
 }

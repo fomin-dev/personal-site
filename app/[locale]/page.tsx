@@ -2,9 +2,9 @@ import { setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
+import { Calculator } from "@/components/Calculator";
 import { Projects } from "@/components/Projects";
 import { BeautyShowcase } from "@/components/BeautyShowcase";
-import { SiteCard } from "@/components/SiteCard";
 import { Process } from "@/components/Process";
 import { WhyMe } from "@/components/WhyMe";
 import { Payment } from "@/components/Payment";
@@ -27,9 +27,9 @@ export default async function Home({
       <main className="flex-1 pb-24 md:pb-0">
         <Hero />
         <Services />
+        <Calculator />
         <Projects />
         <BeautyShowcase />
-        <SiteCard />
         <Process />
         <WhyMe />
         <Payment />
