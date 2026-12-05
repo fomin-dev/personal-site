@@ -223,7 +223,7 @@
   },
   "footer": {
     "tagline": "Websites · Telegram bots · Python scripts",
-    "languageLabel": "Footer language switcher",
+    "languageLabel": "Footer language switcher"
   },
   "projects": {
     "eyebrow": "Selected work",

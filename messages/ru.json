@@ -223,8 +223,7 @@
   },
   "footer": {
     "tagline": "Сайты · Telegram-боты · Python-скрипты",
-    "languageLabel": "Переключатель языка внизу страницы",
-    
+    "languageLabel": "Переключатель языка внизу страницы"
   },
   "projects": {
     "eyebrow": "Избранные работы",
