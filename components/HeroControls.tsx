@@ -41,7 +41,7 @@ export function HeroControls() {
   const [theme, setTheme] = useState<Theme>("dark");
   const [type, setType] = useState<DisplayType>("sans");
   const [spacing, setSpacing] = useState<Spacing>("roomy");
-  const [radius, setRadius] = useState<Radius>("square");
+  const [radius, setRadius] = useState<Radius>("round");
   const [grid, setGrid] = useState<Grid>("quiet");
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function HeroControls() {
     const nextTheme = readStored("fomin-theme", ["dark", "light"] as const, "dark");
     const nextType = readStored("fomin-type", ["sans", "serif"] as const, "sans");
     const nextSpacing = readStored("fomin-spacing", ["roomy", "compact"] as const, "roomy");
-    const nextRadius = readStored("fomin-radius", ["square", "round"] as const, "square");
+    const nextRadius = readStored("fomin-radius", ["square", "round"] as const, "round");
     const nextGrid = readStored("fomin-grid", ["quiet", "strong"] as const, "quiet");
     root.dataset.theme = nextTheme;
     root.dataset.type = nextType;

@@ -627,8 +627,15 @@ body {
 .hero-side-note span { max-height: 120px; color: var(--muted); font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; writing-mode: vertical-rl; }
 
 :root[data-type="serif"] body, :root[data-type="serif"] .hero-wordmark-text { font-family: var(--font-alegreya), Georgia, serif; }
-:root[data-spacing="compact"] main > section:not(#top) { padding-block-end: 2.5rem !important; }
-:root[data-radius="round"] .site-header-cta, :root[data-radius="round"] .hero-route-link { border-radius: 999px; }
+:root[data-spacing="compact"] main > section:not(#top) { padding-block: clamp(1.5rem, 3.5vw, 2.5rem) !important; }
+:root[data-radius="square"] button,
+:root[data-radius="square"] .site-header-cta,
+:root[data-radius="square"] .hero-route-link,
+:root[data-radius="square"] .hero-controls { border-radius: 0; }
+:root[data-radius="round"] button,
+:root[data-radius="round"] .site-header-cta,
+:root[data-radius="round"] .hero-route-link,
+:root[data-radius="round"] .hero-controls { border-radius: 999px; }
 :root[data-grid="strong"] { --grid-opacity: 35%; }
 :root[data-grid="quiet"] { --grid-opacity: 21%; }
 
