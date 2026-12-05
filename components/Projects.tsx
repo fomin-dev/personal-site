@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Reveal } from "./Reveal";
+import { ScriptShowcase } from "./ScriptShowcase";
 import { TelegramBotShowcase } from "./TelegramBotShowcase";
 
 const PROJECT_URL = "https://evnank.vercel.app/";
@@ -46,6 +47,7 @@ export function Projects() {
         </figure>
       </Reveal>
       <TelegramBotShowcase />
+      <ScriptShowcase />
     </section>
   );
 }

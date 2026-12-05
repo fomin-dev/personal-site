@@ -224,7 +224,6 @@
     "eyebrow": "Selected work",
     "title": "Selected projects & demos",
     "intro": "Explore live sites, game projects, and demo interfaces to see the work in action.",
-    "browserLabel": "developer portfolio",
     "label": "Portfolio · independent game development",
     "projectTitle": "Evnank: a 2D game developer portfolio",
     "projectText": "A portfolio for an independent developer working with C++ and SFML. It presents a completed platformer with a level editor, a remake in development, dedicated game pages, and links to GitHub and downloads.",
@@ -236,8 +235,7 @@
     "detailsLabel": "Project technologies and features",
     "cta": "View the project website",
     "screenshots": {
-      "home": "Evnank homepage",
-      "game": "2D Platformer project page"
+      "home": "Evnank homepage"
     }
   },
   "telegramBotShowcase": {
@@ -377,5 +375,47 @@
       "estimate": "Calculator estimate: from ${price}, {from}–{to} days.",
       "support": "I'd also like support after launch."
     }
+  },
+  "scriptShowcase": {
+    "eyebrow": "Python script · example",
+    "title": "Scraping prices from a site into a spreadsheet",
+    "description": "The script opens a catalogue page, pulls out product names and prices and saves them to a CSV file that opens in Excel and Google Sheets. This is what a typical data-collection task looks like.",
+    "featuresLabel": "Technologies in the example",
+    "features": [
+      "Python",
+      "requests",
+      "BeautifulSoup",
+      "CSV"
+    ],
+    "note": "The address, products and prices in the example are made up. For your task the script is written from scratch.",
+    "cta": "Discuss your script",
+    "fileCode": "scrape_prices.py",
+    "fileResult": "prices.csv",
+    "codeLabel": "code",
+    "resultLabel": "result",
+    "codeAria": "Example script code",
+    "resultAria": "Example result as a table",
+    "columns": [
+      "Product",
+      "Price"
+    ],
+    "rows": [
+      [
+        "Aroma coffee grinder",
+        "$34.90"
+      ],
+      [
+        "Linea kettle",
+        "$21.50"
+      ],
+      [
+        "Prime scales",
+        "$12.00"
+      ],
+      [
+        "Vita blender",
+        "$48.00"
+      ]
+    ]
   }
 }
