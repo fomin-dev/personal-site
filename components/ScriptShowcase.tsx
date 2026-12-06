@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { CONTACTS } from "@/lib/contacts";
 import { Reveal } from "./Reveal";
+import { BrowserBar, ExternalButton, ShowcaseText } from "./ShowcaseText";
 
 const SAMPLE_CODE = `import csv
 import requests
@@ -37,52 +38,58 @@ if __name__ == "__main__":
     main()
 `;
 
+/** Tiny highlighter for the sample: keywords, strings and comments only. */
+const TOKEN = /("(?:[^"\\]|\\.)*"|f"(?:[^"\\]|\\.)*"|#.*$)|\b(import|from|def|return|for|in|with|as|if|None|print)\b/gm;
+
+function highlight(code: string) {
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  for (const match of code.matchAll(TOKEN)) {
+    const index = match.index ?? 0;
+    if (index > last) parts.push(code.slice(last, index));
+    parts.push(<span key={index} className={match[1] ? "text-[#9ccf8f]" : "text-red"}>{match[0]}</span>);
+    last = index + match[0].length;
+  }
+  parts.push(code.slice(last));
+  return parts;
+}
+
 export function ScriptShowcase() {
   const t = useTranslations("scriptShowcase");
-  const features = t.raw("features") as string[];
   const columns = t.raw("columns") as string[];
   const rows = t.raw("rows") as string[][];
 
   return (
-    <Reveal as="article" className="mt-12 grid border-y border-line lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-      <div className="flex flex-col items-start py-6 sm:py-9 lg:pr-10 lg:py-10">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-red">{t("eyebrow")}</p>
-        <h3 className="font-display balance mt-4 text-2xl font-semibold leading-tight sm:text-3xl">{t("title")}</h3>
-        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t("description")}</p>
-        <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-wide text-muted" aria-label={t("featuresLabel")}>
-          {features.map((feature) => <li key={feature} className="border-b border-line pb-1.5">{feature}</li>)}
-        </ul>
-        <p className="mt-7 max-w-xl border-l border-red pl-4 text-xs leading-relaxed text-muted sm:text-sm">{t("note")}</p>
-        <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center gap-3 border border-red px-5 py-3 text-sm font-semibold transition-colors hover:bg-red hover:text-paper">
-          {t("cta")} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <Reveal as="article" className="card grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      <ShowcaseText
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
+        tags={t.raw("features") as string[]}
+        tagsLabel={t("featuresLabel")}
+        note={t("note")}
+        action={<ExternalButton href={CONTACTS.telegramUrl} primary>{t("cta")}</ExternalButton>}
+      />
 
-      <div className="grid min-w-0 gap-4 border-t border-line py-6 sm:py-8 lg:border-l lg:border-t-0 lg:pl-8 lg:py-10">
-        <figure className="min-w-0 overflow-hidden border border-line bg-paper-2">
-          <figcaption className="flex min-h-10 items-center justify-between gap-3 border-b border-line px-3 font-mono text-[10px] text-muted sm:px-4">
-            <span>{t("fileCode")}</span>
-            <span className="text-red">{t("codeLabel")}</span>
-          </figcaption>
-          <pre tabIndex={0} aria-label={t("codeAria")} className="max-h-[22rem] overflow-auto p-4 font-mono text-[11px] leading-relaxed sm:text-xs"><code>{SAMPLE_CODE}</code></pre>
+      <div className="grid min-w-0 content-center gap-4 border-t border-line bg-paper-2/40 p-4 sm:p-6 lg:border-l lg:border-t-0">
+        <figure className="min-w-0 overflow-hidden rounded-[var(--r-inner)] border border-line bg-paper">
+          <figcaption><BrowserBar aside={<span className="text-red">{t("codeLabel")}</span>}>{t("fileCode")}</BrowserBar></figcaption>
+          <pre tabIndex={0} aria-label={t("codeAria")} className="mono max-h-[22rem] overflow-auto p-4 text-xs leading-relaxed sm:text-[0.8125rem]"><code>{highlight(SAMPLE_CODE)}</code></pre>
         </figure>
 
-        <figure className="min-w-0 overflow-hidden border border-line bg-paper-2">
-          <figcaption className="flex min-h-10 items-center justify-between gap-3 border-b border-line px-3 font-mono text-[10px] text-muted sm:px-4">
-            <span>{t("fileResult")}</span>
-            <span className="text-red">{t("resultLabel")}</span>
-          </figcaption>
+        <figure className="min-w-0 overflow-hidden rounded-[var(--r-inner)] border border-line bg-paper">
+          <figcaption><BrowserBar aside={<span className="text-red">{t("resultLabel")}</span>}>{t("fileResult")}</BrowserBar></figcaption>
           <div tabIndex={0} aria-label={t("resultAria")} className="overflow-x-auto">
             <table className="w-full min-w-[18rem] text-left text-sm">
               <thead>
-                <tr className="border-b border-line font-mono text-[10px] uppercase tracking-wide text-muted">
-                  {columns.map((column) => <th key={column} scope="col" className="px-4 py-2 font-medium">{column}</th>)}
+                <tr className="mono border-b border-line text-xs uppercase tracking-wide text-muted">
+                  {columns.map((column) => <th key={column} scope="col" className="px-4 py-2.5 font-medium">{column}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {rows.map((row) => (
                   <tr key={row[0]} className="border-b border-line last:border-b-0">
-                    {row.map((cell, index) => <td key={cell} className={`px-4 py-2.5 ${index === row.length - 1 ? "font-mono" : ""}`}>{cell}</td>)}
+                    {row.map((cell, index) => <td key={cell} className={`px-4 py-2.5 ${index === row.length - 1 ? "mono" : ""}`}>{cell}</td>)}
                   </tr>
                 ))}
               </tbody>

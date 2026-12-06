@@ -1,66 +1,86 @@
 import { useTranslations } from "next-intl";
+import { CONTACTS } from "@/lib/contacts";
 import { HeroControls } from "./HeroControls";
 
 type Fact = { value: string; label: string };
 
+/** Section shortcuts drawn as a wiring diagram above the wordmark; x/y in the 1000×240 viewBox. */
 const ROUTES = [
-  { id: "services", key: "services" },
-  { id: "portfolio", key: "portfolio" },
-  { id: "process", key: "process" },
-  { id: "why", key: "why" },
-  { id: "faq", key: "faq" },
+  { id: "services", x: 140, y: 72 },
+  { id: "process", x: 380, y: 18 },
+  { id: "portfolio", x: 300, y: 140 },
+  { id: "faq", x: 610, y: 56 },
+  { id: "why", x: 730, y: 140 },
 ] as const;
+
+const STACK = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "aiogram", "FastAPI", "PostgreSQL", "SQLite", "BeautifulSoup", "Playwright", "Vercel", "Docker", "Telegram Bot API"];
 
 export function Hero() {
   const t = useTranslations("hero");
   const nav = useTranslations("nav");
+  const stack = useTranslations("stack");
   const facts = t.raw("facts") as Fact[];
-  const serviceLine = t("title").replaceAll("\n", " ");
-  const routeLabel = (key: (typeof ROUTES)[number]["key"]) =>
-    key === "portfolio" ? nav("portfolio") : nav(key);
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="hero-section">
+    <section id="top" aria-labelledby="hero-title">
       <div className="hero-stage">
-        <svg className="hero-route-wires" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M220 192v147c0 15 12 26 27 26h111" />
-          <path d="M450 137H320c-12 0-20 9-20 21v110" />
-          <path d="M425 237h132c16 0 25 10 25 25v58" />
-          <path d="M628 192h163c15 0 24 10 24 25v147" />
-          <path d="M700 237v73" />
-          <circle cx="358" cy="365" r="3.5" />
-          <circle cx="300" cy="268" r="3.5" />
-          <circle cx="582" cy="320" r="3.5" />
-          <circle cx="815" cy="364" r="3.5" />
-          <circle cx="700" cy="310" r="3.5" />
-        </svg>
-
-        <nav className="hero-route-map" aria-label={nav("sectionsLabel")}>
-          {ROUTES.map(({ id, key }) => (
-            <a key={id} href={`#${id}`} className={`hero-route-link hero-route--${id}`}>
-              {routeLabel(key)}
-            </a>
-          ))}
-        </nav>
-
+        <div className="hero-glow" aria-hidden="true" />
         <div className="hero-center">
-          <h1 id="hero-title" className="hero-wordmark-text" aria-label="Fomin">
-            <span className="hero-letter">f</span><span className="hero-letter">o</span><span className="hero-letter">m</span><span className="hero-letter">i</span><span className="hero-letter">n</span><span className="hero-wordmark-dot" aria-hidden="true">.</span>
-          </h1>
-          <p className="hero-eyebrow">{t("eyebrow")}</p>
-          <p className="hero-service-line">{serviceLine}</p>
-          <p className="hero-description">{t("subtitle")}</p>
-          <p className="hero-status"><i className="status-dot" aria-hidden="true" />{t("status")}</p>
-          <HeroControls />
-          <dl className="hero-facts" aria-label={t("eyebrow")}>
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.value}</dt>
-                <dd>{fact.label}</dd>
-              </div>
+          <nav className="hero-routes" aria-label={nav("sectionsLabel")}>
+            <svg className="hero-route-wires" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M140 72v126c0 10 8 18 18 18h72" />
+              <path d="M380 18h90c8 0 14 6 14 14v150" />
+              <path d="M300 140v86" />
+              <path d="M610 56h230c9 0 16 7 16 16v138" />
+              <path d="M730 140v56c0 9-7 16-16 16h-74" />
+              <circle cx="230" cy="216" r="3.5" />
+              <circle cx="484" cy="182" r="3.5" />
+              <circle cx="300" cy="226" r="3.5" />
+              <circle cx="856" cy="210" r="3.5" />
+              <circle cx="640" cy="212" r="3.5" />
+            </svg>
+            {ROUTES.map(({ id, x, y }) => (
+              <a key={id} href={`#${id}`} className="hero-route-link" style={{ left: `${x / 10}%`, top: `${(y / 240) * 100}%` }}>{nav(id)}</a>
             ))}
-          </dl>
+          </nav>
+          <p className="label hero-fade mb-6 md:hidden">{t("eyebrow")}</p>
+          <p className="hero-wordmark" aria-hidden="true">
+            <span className="hero-letter">f</span><span className="hero-letter">o</span><span className="hero-letter">m</span><span className="hero-letter">i</span><span className="hero-letter">n</span><span className="hero-wordmark-dot">.</span>
+          </p>
+          <div className="hero-fade flex flex-col items-center">
+            <h1 id="hero-title" className="hero-title">
+              <span className="sr-only">Fomin — </span>{t("title").replaceAll("\n", " ")}
+            </h1>
+            <p className="hero-description">{t("subtitle")}</p>
+            <div className="hero-actions">
+              <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                {t("ctaPrimary")} <span aria-hidden="true" className="btn-arrow">↗</span>
+              </a>
+              <a href="#calculator" className="btn">{t("ctaSecondary")}</a>
+            </div>
+            <div className="hero-meta">
+              <p className="hero-status"><i className="status-dot" aria-hidden="true" />{t("status")}</p>
+              <HeroControls />
+            </div>
+            <dl className="hero-facts">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.value}</dt>
+                  <dd>{fact.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
+      </div>
+
+      <div className="marquee" role="region" aria-label={stack("label")}>
+        <ul className="marquee-track">
+          {STACK.map((item) => <li key={item} className="marquee-item">{item}</li>)}
+        </ul>
+        <ul className="marquee-track" aria-hidden="true">
+          {STACK.map((item) => <li key={item} className="marquee-item">{item}</li>)}
+        </ul>
       </div>
     </section>
   );

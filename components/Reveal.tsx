@@ -1,47 +1,41 @@
 "use client";
 
-import { useEffect, useId, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
   children?: ReactNode;
   className?: string;
   as?: "article" | "div" | "section" | "li" | "span";
+  /** Stagger in milliseconds, for items revealed in a row. */
+  delay?: number;
 };
 
 /** Scroll reveal that leaves server-rendered content visible without JavaScript. */
-export function Reveal({
-  children,
-  className = "",
-  as: Tag = "div",
-}: RevealProps) {
-  const id = useId();
+export function Reveal({ children, className = "", as = "div", delay = 0 }: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
+  const Tag = as as ElementType;
 
   useEffect(() => {
-    const element = document.getElementById(id);
+    const element = ref.current;
     if (!element) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      element.dataset.reveal = "visible";
-      return;
-    }
+    // Content already on screen at load stays put rather than blinking out and back in.
+    if (element.getBoundingClientRect().top < window.innerHeight * 0.92) return;
 
     element.dataset.reveal = "pending";
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.reveal = "visible";
-            observer.unobserve(entry.target);
-          }
-        });
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        element.dataset.reveal = "visible";
+        observer.disconnect();
       },
-      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
     );
-
     observer.observe(element);
     return () => observer.disconnect();
-  }, [id]);
+  }, []);
 
-  return <Tag id={id} data-reveal="static" className={className}>{children}</Tag>;
+  const style = delay ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined;
+  return <Tag ref={ref} className={className} style={style}>{children}</Tag>;
 }

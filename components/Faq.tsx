@@ -9,27 +9,27 @@ export function Faq() {
   const tNav = useTranslations("nav");
   const items = t.raw("items") as FaqItem[];
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">{t("eyebrow")}</p>
-          <h2 className="font-display balance text-3xl font-semibold leading-tight sm:text-4xl">{t("title")}</h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t("text")}</p>
-          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-red">{tNav("cta")}</a>
+    <section id="faq" aria-labelledby="faq-title" className="section">
+      <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <p className="label mb-5">{t("eyebrow")}</p>
+          <h2 id="faq-title" className="section-title">{t("title")}</h2>
+          <p className="section-lead mt-5">{t("text")}</p>
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className="btn mt-8">
+            {tNav("cta")} <span aria-hidden="true" className="btn-arrow">↗</span>
+          </a>
         </Reveal>
-        <div className="border-t border-line">
-          {items.map((item) => (
-            <Reveal key={item.q}>
-              <details className="faq-item group border-b border-line">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-left transition-colors hover:text-red">
-                  <h3 className="text-sm font-semibold leading-snug sm:text-base">{item.q}</h3>
-                  <span aria-hidden="true" className="faq-plus mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-line text-sm font-bold transition-[transform,color,border-color] duration-300">+</span>
-                </summary>
-                <p className="faq-answer pb-5 pl-8 pr-10 text-sm leading-relaxed text-muted">{item.a}</p>
-              </details>
-            </Reveal>
+        <Reveal className="border-t border-line">
+          {items.map((item, index) => (
+            <details key={item.q} className="faq-item border-b border-line" name="faq" open={index === 0}>
+              <summary className="flex items-center justify-between gap-6 py-6">
+                <h3 className="text-base font-semibold leading-snug transition-colors sm:text-lg">{item.q}</h3>
+                <span aria-hidden="true" className="plus" />
+              </summary>
+              <p className="pretty max-w-[62ch] pb-6 pr-10 text-[0.9375rem] leading-relaxed text-muted">{item.a}</p>
+            </details>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

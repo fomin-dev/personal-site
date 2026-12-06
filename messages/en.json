@@ -34,7 +34,7 @@
     "title": "Websites, Telegram bots,\nand Python scripts.",
     "subtitle": "I develop digital tools to an agreed brief. We confirm the scope, price, and delivery schedule before work begins.",
     "ctaPrimary": "Discuss your project",
-    "ctaSecondary": "Prices",
+    "ctaSecondary": "Estimate the price",
     "facts": [
       {
         "value": "2–7",
@@ -218,7 +218,12 @@
   },
   "footer": {
     "tagline": "Websites · Telegram bots · Python scripts",
-    "languageLabel": "Footer language switcher"
+    "languageLabel": "Footer language switcher",
+    "ctaEyebrow": "Have a task?",
+    "ctaTitle": "Describe it — I reply within an hour",
+    "backToTop": "Back to top",
+    "navLabel": "Footer sections",
+    "contactsLabel": "Footer contacts"
   },
   "projects": {
     "eyebrow": "Selected work",
@@ -417,5 +422,17 @@
         "$48.00"
       ]
     ]
+  },
+  "common": {
+    "skip": "Skip to content"
+  },
+  "stack": {
+    "label": "Tools I work with"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "text": "This page does not exist. The link may be outdated.",
+    "back": "Back to home"
   }
 }

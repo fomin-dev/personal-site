@@ -15,7 +15,8 @@ export function MobileCta() {
 
     const update = () => {
       raf = 0;
-      setVisible(window.scrollY > window.innerHeight * 0.7);
+      const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 600;
+      setVisible(window.scrollY > window.innerHeight * 0.7 && !nearEnd);
     };
 
     const onScroll = () => {
@@ -34,7 +35,7 @@ export function MobileCta() {
     <div
       aria-hidden={!visible}
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-4 transition-transform duration-500 ease-out pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-lg transition-transform duration-500 ease-out md:hidden ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
@@ -43,12 +44,12 @@ export function MobileCta() {
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={visible ? 0 : -1}
-        className="flex min-h-12 items-center justify-center gap-2.5 bg-red px-5 py-3.5 text-sm font-semibold text-paper"
+        className="btn btn-primary w-full"
       >
         <TelegramIcon aria-hidden="true" className="h-5 w-5" />
         {t("label")}
       </a>
-      <p className="mt-2 text-center text-[11px] text-muted">{t("hint")}</p>
+      <p className="mt-2 text-center text-xs text-muted">{t("hint")}</p>
     </div>
   );
 }

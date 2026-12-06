@@ -1,36 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya, JetBrains_Mono } from "next/font/google";
+import { Alegreya, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { StructuredData } from "@/components/StructuredData";
 import { OG_LOCALES, SITE_URL, languageAlternates } from "@/lib/site";
 import "../globals.css";
 
+const interTight = Inter_Tight({
+  variable: "--font-sans",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
+});
+
+// Only used when a visitor switches the type control to serif.
 const alegreya = Alegreya({
   variable: "--font-alegreya",
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["600", "700", "800"],
   display: "swap",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
+
+/**
+ * Applies the visitor's saved appearance before first paint, so a light-theme
+ * visitor never sees a dark flash. Mirrors the keys HeroControls writes.
+ */
+const APPEARANCE_SCRIPT = `(function(){try{var d=document.documentElement,s=localStorage,k={theme:["dark","light"],type:["sans","serif"],spacing:["roomy","compact"],radius:["round","square"],grid:["quiet","strong"]};for(var n in k){var v=s.getItem("fomin-"+n);if(k[n].indexOf(v)>-1)d.dataset[n]=v;}}catch(e){}})();`;
+
+const CLIENT_NAMESPACES = ["nav", "contacts", "hero", "services", "calculator", "botEmulator", "mobileCta"] as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#121009" },
-  ],
+  themeColor: "#0d0d0d",
+  colorScheme: "dark light",
 };
 
 export async function generateMetadata({
@@ -108,14 +122,23 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "common" });
+  // Client components only need these namespaces; the rest renders on the server.
+  const all = await getMessages();
+  const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((key) => [key, all[key]]));
 
   return (
     <html
       lang={locale}
-      className={`${alegreya.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${interTight.variable} ${alegreya.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>
+        <a href="#main" className="skip-link">{t("skip")}</a>
+        <NextIntlClientProvider messages={clientMessages}>
           {children}
         </NextIntlClientProvider>
         <StructuredData locale={locale} />

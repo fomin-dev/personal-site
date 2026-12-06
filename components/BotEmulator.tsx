@@ -84,30 +84,30 @@ export function BotEmulator() {
     setMessages([{ id: 0, from: "bot", text: t("greeting") }, { id: 1, from: "bot", text: t("askService") }]);
   };
 
-  const choiceClass = "flex min-h-11 w-full items-center justify-between gap-3 border border-line bg-paper px-3 py-2 text-left text-sm transition-colors hover:border-red hover:text-red disabled:hover:border-line disabled:hover:text-ink";
+  const choiceClass = "flex min-h-11 w-full items-center justify-between gap-3 rounded-[var(--r-inner)] border border-line bg-paper px-3.5 py-2 text-left text-sm transition-colors hover:border-red hover:text-red disabled:hover:border-line disabled:hover:text-ink";
 
   return (
-    <div className="mx-auto w-full max-w-[440px] overflow-hidden border border-line bg-paper-2">
+    <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[var(--r-card)] border border-line bg-paper-2 shadow-2xl shadow-black/30">
       <div className="flex min-h-14 items-center gap-3 border-b border-line bg-card px-4">
-        <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center bg-red text-sm font-bold text-paper">M</span>
+        <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-red text-sm font-bold text-[var(--on-red)]">M</span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{t("botName")}</p>
-          <p className="font-mono text-[10px] text-muted">{typing ? t("typing") : t("botStatus")}</p>
+          <p className="font-mono text-xs text-muted">{typing ? t("typing") : t("botStatus")}</p>
         </div>
-        <span className="border border-red px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wide text-red">{t("badge")}</span>
+        <span className="rounded-full border border-red px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide text-red">{t("badge")}</span>
       </div>
 
       <div ref={log} role="log" aria-live="polite" aria-label={t("logLabel")} className="flex h-[22rem] flex-col gap-2 overflow-y-auto px-3 py-4 sm:h-[26rem]">
         {messages.map((message) => (
           <p
             key={message.id}
-            className={`max-w-[84%] whitespace-pre-line px-3 py-2 text-sm leading-snug ${message.from === "user" ? "self-end bg-red text-paper" : "self-start border border-line bg-card"}`}
+            className={`max-w-[84%] whitespace-pre-line rounded-[calc(var(--r-inner)+2px)] px-3.5 py-2 text-sm leading-snug ${message.from === "user" ? "self-end rounded-br-sm bg-red text-[var(--on-red)]" : "self-start rounded-bl-sm border border-line bg-card"}`}
           >
             {message.text}
           </p>
         ))}
         {typing ? (
-          <p aria-hidden="true" className="self-start border border-line bg-card px-3 py-2 font-mono text-sm tracking-widest text-muted">...</p>
+          <p aria-hidden="true" className="typing-dots self-start rounded-[calc(var(--r-inner)+2px)] rounded-bl-sm border border-line bg-card px-3.5 py-3"><i /><i /><i /></p>
         ) : null}
       </div>
 
@@ -148,9 +148,9 @@ export function BotEmulator() {
               maxLength={40}
               autoComplete="off"
               disabled={typing}
-              className="min-h-11 min-w-0 flex-1 border border-line bg-paper px-3 text-sm outline-none placeholder:text-muted focus:border-red"
+              className="min-h-11 min-w-0 flex-1 rounded-[var(--r-inner)] border border-line bg-paper px-3 text-sm outline-none placeholder:text-muted focus:border-red"
             />
-            <button type="submit" disabled={typing} className="min-h-11 border border-red px-4 text-sm font-semibold transition-colors hover:bg-red hover:text-paper">{t("send")}</button>
+            <button type="submit" disabled={typing} className="min-h-11 rounded-[var(--r-inner)] bg-red px-4 text-sm font-semibold text-[var(--on-red)] transition-colors hover:bg-red-dim">{t("send")}</button>
           </form>
         )}
         {step === "done" && (

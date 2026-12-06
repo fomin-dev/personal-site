@@ -3,49 +3,57 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Reveal } from "./Reveal";
+import { SectionHead } from "./SectionHead";
 
 type ServiceItem = { name: string; price: string; description: string; extras: string[] };
+
+/** Splits "от $25" into a qualifier and an amount so the amount can be set large. */
+function splitPrice(price: string) {
+  const match = price.match(/^(от|від|from)\s+(.+)$/i);
+  return match ? { qualifier: match[1], amount: match[2] } : { qualifier: "", amount: price };
+}
 
 export function Services() {
   const t = useTranslations("services");
   const items = t.raw("items") as ServiceItem[];
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [open, setOpen] = useState<number[]>([]);
+  const toggle = (index: number) =>
+    setOpen((current) => (current.includes(index) ? current.filter((item) => item !== index) : [...current, index]));
+
   return (
-    <section id="services" aria-labelledby="services-title" className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
-      <Reveal className="mb-10 max-w-2xl sm:mb-12">
-        <p className="eyebrow-rule mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">{t("eyebrow")}</p>
-        <h2 id="services-title" className="font-display balance text-3xl font-semibold leading-tight sm:text-4xl">{t("title")}</h2>
-        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{t("note")}</p>
-      </Reveal>
-      <Reveal>
-        <ol className="border-t border-line">
+    <section id="services" aria-labelledby="services-title" className="section">
+      <div className="container-x">
+        <SectionHead eyebrow={t("eyebrow")} title={t("title")} titleId="services-title" lead={t("note")} />
+        <ul className="grid gap-4 md:grid-cols-2">
           {items.map((item, index) => {
-            const isOpen = openIndex === index;
+            const isOpen = open.includes(index);
             const extrasId = `service-extras-${index}`;
-            const priceMatch = item.price.match(/^(от|від|from)\s+(.+)$/i);
+            const { qualifier, amount } = splitPrice(item.price);
             return (
-              <li key={item.name} className="grid gap-4 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start sm:gap-8 sm:py-7">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:block">
-                    <h3 className="font-display text-xl font-semibold sm:text-2xl">{item.name}</h3>
-                    <p className="font-mono text-sm font-semibold text-ink sm:mt-2">{priceMatch ? <><span className="price-qualifier">{priceMatch[1]}</span>{priceMatch[2]}</> : item.price}</p>
-                  </div>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{item.description}</p>
-                  <div id={extrasId} hidden={!isOpen} className="mt-4 border-t border-line pt-4">
-                    <ul className="grid gap-x-8 gap-y-2 text-sm text-muted sm:grid-cols-2">
-                      {item.extras.map((extra) => <li key={extra} className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] h-1 w-1 shrink-0 bg-red" /><span>{extra}</span></li>)}
-                    </ul>
+              <Reveal as="li" key={item.name} delay={(index % 2) * 80} className="card card-pad service-card">
+                <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+                  <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{item.name}</h3>
+                  <p className="service-price">{qualifier ? <small>{qualifier}</small> : null}{amount}</p>
+                </div>
+                <p className="pretty mt-4 max-w-[52ch] flex-1 text-[0.9375rem] leading-relaxed text-muted sm:text-base">{item.description}</p>
+                <div className="mt-6 border-t border-line pt-3">
+                  <button type="button" onClick={() => toggle(index)} aria-expanded={isOpen} aria-controls={extrasId} className="service-toggle">
+                    <span aria-hidden="true" className="plus" />
+                    {isOpen ? t("collapseLabel") : t("expandLabel")}
+                  </button>
+                  <div id={extrasId} className={`expand ${isOpen ? "is-open" : ""}`} inert={!isOpen}>
+                    <div>
+                      <ul className="tag-list pt-3 pb-1">
+                        {item.extras.map((extra) => <li key={extra} className="tag normal-case tracking-normal">{extra}</li>)}
+                      </ul>
+                    </div>
                   </div>
                 </div>
-                <button type="button" onClick={() => setOpenIndex(isOpen ? null : index)} aria-expanded={isOpen} aria-controls={extrasId} className="inline-flex min-h-11 w-fit items-center gap-3 text-left text-xs font-semibold uppercase tracking-wide text-ink transition-colors hover:text-red sm:justify-self-end">
-                  <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center border border-line text-base font-normal transition-colors ${isOpen ? "border-red text-red" : ""}`}>{isOpen ? "−" : "+"}</span>
-                  {isOpen ? t("collapseLabel") : t("expandLabel")}
-                </button>
-              </li>
+              </Reveal>
             );
           })}
-        </ol>
-      </Reveal>
+        </ul>
+      </div>
     </section>
   );
 }
