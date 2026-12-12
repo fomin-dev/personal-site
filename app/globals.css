@@ -14,6 +14,7 @@
   --line-strong: #3a3a3a;
   --muted: #9b988f;
   --on-red: #0d0d0d;
+  --code-string: #9ccf8f;
 
   --grid-opacity: 22%;
   --r-btn: 999px;
@@ -40,6 +41,7 @@
   --line-strong: #c4bfb3;
   --muted: #6c6961;
   --on-red: #fbfaf7;
+  --code-string: #3b7031;
 }
 
 :root[data-type="serif"] { --font-heading: var(--font-alegreya), Georgia, serif; }

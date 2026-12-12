@@ -35,8 +35,11 @@ function Icon({ name, state }: { name: Key; state: State }) {
   return <svg viewBox="0 0 24 24" {...stroke} aria-hidden="true"><path d="M4 9h16M4 15h16M9 4v16M15 4v16" /></svg>;
 }
 
+const THEME_COLORS: Record<string, string> = { dark: "#0d0d0d", light: "#f4f2ed" };
+
 function applySetting(key: Key, value: string) {
   document.documentElement.dataset[key] = value;
+  if (key === "theme") document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[value]);
   try { window.localStorage.setItem(`fomin-${key}`, value); } catch { /* Private mode: the page still updates. */ }
 }
 
@@ -51,6 +54,7 @@ export function HeroControls() {
       const value = data[key];
       if (value && (values as readonly string[]).includes(value)) next[key] = value;
     }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[next.theme]);
     // Sync once with what the pre-paint script applied.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(next);

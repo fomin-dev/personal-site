@@ -39,7 +39,7 @@ export async function StructuredData({ locale }: { locale: string }) {
       alternateName: "fomin()",
       url: pageUrl,
       description: tMeta("description"),
-      image: `${SITE_URL}/og-image.png`,
+      image: `${pageUrl}/opengraph-image`,
       logo: `${SITE_URL}/icon-512.png`,
       priceRange: "$20–$200",
       telephone: CONTACTS.phoneDisplay,

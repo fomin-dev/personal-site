@@ -1,11 +1,39 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CONTACTS } from "@/lib/contacts";
-import { CALC_SERVICES, SUPPORT_PRICE, estimate, type ServiceId } from "@/lib/calculator";
+import { CALC_SELECT_EVENT, CALC_SERVICES, SUPPORT_PRICE, estimate, type ServiceId } from "@/lib/calculator";
 import { Reveal } from "./Reveal";
 import { SectionHead } from "./SectionHead";
+
+/** Eases a displayed number towards its target; jumps straight there with reduced motion. */
+function useAnimatedNumber(target: number) {
+  const [value, setValue] = useState(target);
+  const current = useRef(target);
+
+  useEffect(() => {
+    const from = current.current;
+    if (from === target) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      current.current = target;
+      setValue(target);
+      return;
+    }
+    const start = performance.now();
+    const duration = 420;
+    let frame = requestAnimationFrame(function tick(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      current.current = Math.round(from + (target - from) * eased);
+      setValue(current.current);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+
+  return value;
+}
 
 export function Calculator() {
   const t = useTranslations("calculator");
@@ -15,12 +43,26 @@ export function Calculator() {
 
   const service = CALC_SERVICES.find((item) => item.id === serviceId) ?? CALC_SERVICES[0];
   const result = useMemo(() => estimate(service, selected), [service, selected]);
+  const shownPrice = useAnimatedNumber(result.price);
 
   const chooseService = (id: ServiceId) => {
     if (id === serviceId) return;
     setServiceId(id);
     setSelected([]);
   };
+
+  // Service cards elsewhere on the page can preselect a service.
+  const chooseRef = useRef(chooseService);
+  useEffect(() => { chooseRef.current = chooseService; });
+  useEffect(() => {
+    const onSelect = (event: Event) => {
+      const id = (event as CustomEvent<ServiceId>).detail;
+      if (!CALC_SERVICES.some((item) => item.id === id)) return;
+      chooseRef.current(id);
+    };
+    window.addEventListener(CALC_SELECT_EVENT, onSelect);
+    return () => window.removeEventListener(CALC_SELECT_EVENT, onSelect);
+  }, []);
 
   const toggle = (id: string) =>
     setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
@@ -106,9 +148,10 @@ export function Calculator() {
 
           <aside aria-labelledby="calculator-result" className="card-pad flex flex-col border-t border-line bg-paper-2/60 lg:border-l lg:border-t-0">
             <p id="calculator-result" className="label is-accent">{t("result")}</p>
-            <div aria-live="polite" className="mt-8">
+            <p className="sr-only" aria-live="polite">{t("from")} ${result.price}, {t("days", { from: result.minDays, to: result.maxDays })}</p>
+            <div aria-hidden="true" className="mt-8">
               <p className="mono flex items-baseline gap-3 text-6xl font-semibold tracking-[-0.05em] sm:text-7xl">
-                <span className="text-base font-medium tracking-normal text-muted">{t("from")}</span>${result.price}
+                <span className="text-base font-medium tracking-normal text-muted">{t("from")}</span><span className="tabular-nums">${shownPrice}</span>
               </p>
               <p className="mono mt-4 text-sm text-muted">
                 {t("days", { from: result.minDays, to: result.maxDays })}

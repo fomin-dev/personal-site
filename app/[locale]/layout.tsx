@@ -34,7 +34,7 @@ const jetbrainsMono = JetBrains_Mono({
  * Applies the visitor's saved appearance before first paint, so a light-theme
  * visitor never sees a dark flash. Mirrors the keys HeroControls writes.
  */
-const APPEARANCE_SCRIPT = `(function(){try{var d=document.documentElement,s=localStorage,k={theme:["dark","light"],type:["sans","serif"],spacing:["roomy","compact"],radius:["round","square"],grid:["quiet","strong"]};for(var n in k){var v=s.getItem("fomin-"+n);if(k[n].indexOf(v)>-1)d.dataset[n]=v;}}catch(e){}})();`;
+const APPEARANCE_SCRIPT = `(function(){try{var d=document.documentElement,s=localStorage,k={theme:["dark","light"],type:["sans","serif"],spacing:["roomy","compact"],radius:["round","square"],grid:["quiet","strong"]};for(var n in k){var v=s.getItem("fomin-"+n);if(k[n].indexOf(v)>-1)d.dataset[n]=v;}if(d.dataset.theme==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#f4f2ed";}}catch(e){}})();`;
 
 const CLIENT_NAMESPACES = ["nav", "contacts", "hero", "services", "calculator", "botEmulator", "mobileCta"] as const;
 
@@ -97,14 +97,12 @@ export async function generateMetadata({
       alternateLocale: routing.locales
         .filter((other) => other !== locale)
         .map((other) => OG_LOCALES[other] ?? other),
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: title }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.png"],
     },
     formatDetection: { telephone: false },
   };

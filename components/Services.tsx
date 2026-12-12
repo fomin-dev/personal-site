@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Reveal } from "./Reveal";
 import { SectionHead } from "./SectionHead";
+import { CALC_SELECT_EVENT, SERVICE_ITEM_IDS } from "@/lib/calculator";
 
 type ServiceItem = { name: string; price: string; description: string; extras: string[] };
 
@@ -37,10 +38,21 @@ export function Services() {
                 </div>
                 <p className="pretty mt-4 max-w-[52ch] flex-1 text-[0.9375rem] leading-relaxed text-muted sm:text-base">{item.description}</p>
                 <div className="mt-6 border-t border-line pt-3">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4">
                   <button type="button" onClick={() => toggle(index)} aria-expanded={isOpen} aria-controls={extrasId} className="service-toggle">
                     <span aria-hidden="true" className="plus" />
                     {isOpen ? t("collapseLabel") : t("expandLabel")}
                   </button>
+                  {SERVICE_ITEM_IDS[index] ? (
+                    <a
+                      href="#calculator"
+                      onClick={() => window.dispatchEvent(new CustomEvent(CALC_SELECT_EVENT, { detail: SERVICE_ITEM_IDS[index] }))}
+                      className="mono inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-red"
+                    >
+                      {t("estimateLabel")} <span aria-hidden="true">→</span>
+                    </a>
+                  ) : null}
+                  </div>
                   <div id={extrasId} className={`expand ${isOpen ? "is-open" : ""}`} inert={!isOpen}>
                     <div>
                       <ul className="tag-list pt-3 pb-1">

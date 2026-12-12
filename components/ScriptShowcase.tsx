@@ -47,7 +47,7 @@ function highlight(code: string) {
   for (const match of code.matchAll(TOKEN)) {
     const index = match.index ?? 0;
     if (index > last) parts.push(code.slice(last, index));
-    parts.push(<span key={index} className={match[1] ? "text-[#9ccf8f]" : "text-red"}>{match[0]}</span>);
+    parts.push(<span key={index} className={match[1] ? "text-[var(--code-string)]" : "text-red"}>{match[0]}</span>);
     last = index + match[0].length;
   }
   parts.push(code.slice(last));

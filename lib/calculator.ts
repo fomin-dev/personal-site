@@ -57,3 +57,9 @@ export function estimate(service: CalcService, selected: string[]) {
   const minDays = service.days + chosen.reduce((sum, option) => sum + option.days, 0);
   return { price, minDays, maxDays: minDays + 1 };
 }
+
+/** Window event that asks the calculator to switch to a service. */
+export const CALC_SELECT_EVENT = "fomin:calc-select";
+
+/** Services list order (messages services.items) → calculator service; support has no estimate. */
+export const SERVICE_ITEM_IDS: (ServiceId | null)[] = ["bot", "site", "script", null];

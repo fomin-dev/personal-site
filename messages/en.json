@@ -109,7 +109,8 @@
           "Priority response"
         ]
       }
-    ]
+    ],
+    "estimateLabel": "Estimate"
   },
   "process": {
     "eyebrow": "Process",

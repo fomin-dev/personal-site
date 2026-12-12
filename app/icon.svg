@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#cf2e18"/>
-  <text x="260" y="292" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="200" fill="#f7f4ec">f()</text>
+  <rect width="512" height="512" rx="112" fill="#0d0d0d"/>
+  <path transform="translate(138.2 421.0) scale(0.2115 -0.2115)" d="M695 1118V884H6V1118ZM164 0V1199Q164 1320 211.5 1400.0Q259 1480 341.5 1520.0Q424 1560 529 1560Q601 1560 660.5 1548.5Q720 1537 748 1529L694 1297Q675 1302 649.0 1307.0Q623 1312 594 1312Q526 1312 499.0 1280.5Q472 1249 472 1192V0Z" fill="#f2f1ed" transform-origin="0 0"/>
+  <rect x="306.5" y="355.0" width="66" height="66" rx="33.0" fill="#ff5a3c"/>
 </svg>

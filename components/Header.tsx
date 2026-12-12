@@ -13,6 +13,17 @@ export function Header() {
   const contacts = useTranslations("contacts");
   const [active, setActive] = useState<string | null>(null);
   const progress = useRef<HTMLDivElement>(null);
+  const mobileNav = useRef<HTMLElement>(null);
+
+  // Keep the active section visible in the horizontally scrolling phone nav.
+  useEffect(() => {
+    const nav = mobileNav.current;
+    const link = nav?.querySelector<HTMLElement>(".is-active");
+    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
+    const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollTo({ left: Math.max(0, left), behavior: reduced ? "auto" : "smooth" });
+  }, [active]);
 
   useEffect(() => {
     let frame = 0;
@@ -40,7 +51,7 @@ export function Header() {
   }, []);
 
   const renderNav = (mobile = false) => (
-    <nav aria-label={mobile ? t("sectionsLabel") : t("mainLabel")} className={mobile ? "site-mobile-nav no-scrollbar" : "site-desktop-nav"}>
+    <nav ref={mobile ? mobileNav : undefined} aria-label={mobile ? t("sectionsLabel") : t("mainLabel")} className={mobile ? "site-mobile-nav no-scrollbar" : "site-desktop-nav"}>
       {NAV_ITEMS.map((id) => (
         <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={`site-nav-link ${active === id ? "is-active" : ""}`}>
           {t(id)}
